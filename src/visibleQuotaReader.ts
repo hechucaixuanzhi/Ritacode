@@ -1,3 +1,4 @@
+import { desktopPath } from './windowsInstalls.ts'
 import cp from 'node:child_process'
 import fs from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
@@ -67,10 +68,7 @@ export function verifiedPaths(a: Adapter) {
     throw Error('当前入口不支持读取额度页')
   const { SystemRoot, LOCALAPPDATA, TEMP, TMP } = process.env
   if (!SystemRoot || !LOCALAPPDATA) throw Error('缺少本机系统路径')
-  const file =
-    name === 'ZCode'
-      ? resolve('D:/Apps/ZCode/ZCode.exe')
-      : join(LOCALAPPDATA, 'DoubaoWork/Application/DoubaoWork.exe')
+  const file = resolve(desktopPath(name))
   if (resolve(a.desktop).toLowerCase() !== file.toLowerCase()) throw Error('原应用路径不匹配')
   const physical = fs.realpathSync.native(file)
   // DoubaoWork's signed-in window belongs to Application/app/DoubaoWork.exe.

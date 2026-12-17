@@ -1,3 +1,4 @@
+import { toolModules } from './windowsInstalls.ts'
 import cp from 'node:child_process'
 import { createHash } from 'node:crypto'
 import fs from 'node:fs/promises'
@@ -12,8 +13,8 @@ const obj = (v: unknown): Row => (v && typeof v === 'object' && !Array.isArray(v
 const name = 'Qwen Code'
 const read = (status: string, balances: Balance[] = []): NativeRead => ({ name, status, balances })
 const consoleLogin = '百炼标准 API · 需单独登录百炼控制台（ritacode），API Key 不提供免费额度明细'
-const node = join('C:/Program Files/nodejs/node.exe')
-const modules = join('D:/Apps/Ritacode/tools/bailian/node_modules')
+const node = join(process.env.ProgramFiles || 'C:/Program Files','nodejs/node.exe')
+const modules = toolModules()
 const script = join(modules, 'bailian-cli/dist/bailian.mjs')
 // Fixed, project-managed Bailian CLI 2.23.0. Do not execute PATH, npm shims,
 // project plugins, or pass Qwen's inference credentials to this subprocess.

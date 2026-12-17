@@ -1,0 +1,21 @@
+name: Windows real-agent smoke
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/portable-windows]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts --no-audit
+      - run: npm run build
+      - run: ./packaging/live.ps1

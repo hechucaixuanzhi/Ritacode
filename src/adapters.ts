@@ -1,3 +1,4 @@
+import { desktopPath,cliDirs } from './windowsInstalls.ts'
 import { execFile } from 'node:child_process'
 import { isClaudeDeepSeek } from './claudeModels.ts'
 import { isMiMoApi } from './mimoProfile.ts'
@@ -47,7 +48,7 @@ export interface Adapter {
 // The signed-in ZCode desktop window is the transport. Its bundled CLI cannot
 // choose the trial model. Never replace this fixed route with an executable
 // chosen in Settings, or use the window as a generic CLI.
-export const zcodeApp = 'D:/Apps/ZCode/ZCode.exe'
+export let zcodeApp = desktopPath('ZCode')
 export function zcodeWindow(a: Adapter) {
   return (
     a.name === 'ZCode' &&
@@ -141,6 +142,8 @@ export function discover(
   overrides: Partial<Record<Name, string>> = {},
   demo = false,
 ): Adapter[] {
+  if(!demo)zcodeApp=desktopPath('ZCode')
+  const dirs=cliDirs()
   const user = homedir(),
     prog = join(process.env.LOCALAPPDATA || join(user, 'AppData/Local'), 'Programs'),
     npm = join(process.env.APPDATA || join(user, 'AppData/Roaming'), 'npm/node_modules')
@@ -148,11 +151,10 @@ export function discover(
     wb = join(native, '@tencent-ai/codebuddy-code'),
     mm = join(native, '@minimax-ai/code'),
     mi = join(npm, '@mimo-ai/cli')
-  const dsh = 'D:/deepseek/DeepSeek Harness.exe',
-    oc = join(prog, '@opencode-aidesktop')
+  const dsh = desktopPath('DSH'), oc=dirname(desktopPath('OpenCode'))
   const node = [
     join(process.env.ProgramFiles || 'C:/Program Files', 'nodejs/node.exe'),
-    ...(process.env.PATH || '').split(';').map((p) => join(p, 'node.exe')),
+    ...dirs.map((p) => join(p, 'node.exe')),
   ].find(file)
   const pi = join(npm, '@earendil-works/pi-coding-agent'),
     step = join(root, 'native/step')
@@ -175,6 +177,7 @@ export function discover(
     { desktop: string; list: string[]; args: string[]; bin?: string; pkg?: string; help: string }
   > = {
     'Codex CLI': {
+      bin:'codex',
       desktop: '',
       pkg: codex,
       list: codexEntries(),
@@ -182,6 +185,7 @@ export function discover(
       help: '使用 Codex CLI 的 ChatGPT 登录。临时只读任务，近期对话由 Rita 传递。',
     },
     'Claude Code': {
+      bin:'claude',
       desktop: '',
       pkg: claude,
       list: [join(claude, 'bin/claude.exe'), join(user, '.local/bin/claude.exe')],
@@ -189,6 +193,7 @@ export function discover(
       help: '按 Claude Code 用户配置使用 DeepSeek API 或原生 OAuth，仅用于文本对话和复核。',
     },
     'Qwen Code': {
+      bin:'qwen',
       desktop: '',
       pkg: qwen,
       list: [join(qwen, 'cli-entry.js'), join(qwen, 'cli.js'), join(local, 'qwen-code/bin/qwen.exe')],
@@ -196,39 +201,43 @@ export function discover(
       help: '独立 Qwen Code CLI，使用本机原生登录和模型配置，与千问办公分开管理。',
     },
     'GitHub Copilot': {
+      bin:'copilot',
       desktop: '',
       list: [join(local, 'GitHubCopilotCLI/copilot.exe')],
       args: ['--acp', '--no-auto-update'],
       help: '使用 GitHub Copilot CLI，需在原生终端中登录并具有可用权益。',
     },
     'Antigravity CLI': {
+      bin:'agy',
       desktop: '',
       list: [join(local, 'agy/bin/agy.exe')],
       args: ['acp'],
       help: '使用 agy 的 ACP 会话，实际可用模型和额度取决于原生登录。',
     },
     'Kimi Code': {
-      desktop: 'D:/Apps/KimiCode/Kimi Code.exe',
+      desktop: desktopPath('Kimi Code'),
       list: [join(user, '.kimi-code/bin/kimi.exe')],
       args: ['acp'],
       bin: 'kimi',
       help: '请在 Kimi CLI 中登录，选择 kimi-code/ 会员模型。空会话不代表授权有效。',
     },
     千问办公: {
-      desktop: 'D:/Apps/QwenWorkCN/Launcher.exe',
-      list: qoderPaths('D:/Apps/QwenWorkCN'),
+      desktop: desktopPath('千问办公'),
+      list: qoderPaths(dirname(desktopPath('千问办公'))),
       args: ['--acp', '--permission-mode', 'default'],
       help: '使用千问办公内置 Qoder CLI 国内版，需单独核对登录与权益。',
     },
     'Pi Agent Desktop': {
-      desktop: 'D:/Apps/PiAgentDesktop/Pi Agent Desktop.exe',
+      bin:'pi',
+      desktop: desktopPath('Pi Agent Desktop'),
       list: [join(pi, 'dist/bundle/cli.js')],
       pkg: pi,
       args: rpcArgs,
       help: 'Pi CLI · 使用桌面专用配置目录，仅聊天。请核对模型与费用来源。',
     },
     StepCode: {
-      desktop: 'D:/Apps/StepCode/StepCode.exe',
+      bin:'step',
+      desktop: desktopPath('StepCode'),
       list: [join(step, 'step.exe')],
       pkg: step,
       args: [
@@ -248,30 +257,30 @@ export function discover(
       help: '使用已登录的 ZCode 窗口，每轮新建任务并带入对话。仅文字，需保持窗口空闲、变更前确认，不选择项目。',
     },
     豆包工作: {
-      desktop: join(prog, '../DoubaoWork/Application/DoubaoWork.exe'),
+      desktop: desktopPath('豆包工作'),
       list: [],
       args: [],
       help: '历史记录保留，未连接原生会话接口。',
     },
     WorkBuddy: {
       bin: 'codebuddy',
-      desktop: join(prog, 'WorkBuddy/WorkBuddy.exe'),
-      list: [join(wb, 'bin/codebuddy'), join(user, '.local/bin/codebuddy.exe')],
+      desktop: desktopPath('WorkBuddy'),
+      list: [join(wb, 'bin/codebuddy'),join(npm,'@tencent-ai/codebuddy-code/bin/codebuddy'), join(user, '.local/bin/codebuddy.exe')],
       args: ['--acp', '--permission-mode', 'default'],
       pkg: wb,
       help: '使用国内个人账号。体验版可能没有 CLI 权益，需核对套餐与积分。',
     },
     'MiniMax Code': {
       bin: 'mcode',
-      desktop: join(prog, 'MiniMax Code/MiniMax Code.exe'),
-      list: [join(mm, 'cli.js'), join(user, '.local/bin/mcode.exe')],
+      desktop: desktopPath('MiniMax Code'),
+      list: [join(mm, 'cli.js'),join(npm,'@minimax-ai/code/cli.js'), join(user, '.local/bin/mcode.exe')],
       args: ['acp'],
       pkg: mm,
       help: '使用 MiniMax 官方 CLI，需核对登录区域和 Token Plan。',
     },
     'MiMo Code': {
       bin: 'mimo',
-      desktop: join(prog, 'Xiaomi MiMo/Xiaomi MiMo.exe'),
+      desktop: desktopPath('MiMo Code'),
       list: [join(mi, 'vendor/mimo.exe')],
       args: ['acp'],
       pkg: mi,
@@ -286,7 +295,7 @@ export function discover(
     },
     OpenCode: {
       bin: 'opencode',
-      desktop: join(oc, 'OpenCode.exe'),
+      desktop: desktopPath('OpenCode'),
       list: [join(oc, 'resources/opencode-cli.exe')],
       args: ['acp'],
       help: '原生供应商可能使用付费 API，发送前请核对模型。',
@@ -300,7 +309,16 @@ export function discover(
       (custom ? overrides[name] : undefined) ||
       [
         ...c.list,
-        ...(c.bin ? (process.env.PATH || '').split(';').map((p) => join(p, c.bin + '.exe')) : []),
+        ...dirs.flatMap(dir=>{
+          const candidates=c.bin?[join(dir,c.bin+'.exe')]:[]
+          if(!/^(?:npm|pnpm|pnpm-global)$/i.test(dir.split(/[\\/]/).at(-1)!) && dir!==process.env.npm_config_prefix && dir!==process.env.NPM_CONFIG_PREFIX)return candidates
+          const modules=join(dir,'node_modules')
+          for(const target of c.list){
+            if(target.startsWith(npm+'\\')) candidates.push(join(modules,target.slice(npm.length+1)))
+          }
+          if(name==='OpenCode')candidates.push(join(modules,'opencode-windows-x64/bin/opencode.exe'),join(modules,'opencode-ai/node_modules/opencode-windows-x64/bin/opencode.exe'))
+          return candidates
+        }),
       ].find(file) ||
       ''
     let cmd: Command | null = null

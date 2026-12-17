@@ -1,3 +1,4 @@
+import { qoderEntry } from './windowsInstalls.ts'
 import cp from 'node:child_process'
 import { createHash, randomUUID } from 'node:crypto'
 import fs, { readFile, stat } from 'node:fs/promises'
@@ -559,9 +560,7 @@ async function qoderCliBalances(a: Adapter, signal: AbortSignal): Promise<Balanc
     c.node ||
     c.exe !== a.entry ||
     c.args[0] !== '--acp' ||
-    !/^D:[\\/]Apps[\\/]QwenWorkCN[\\/]\d+(?:\.\d+)+-\d+[\\/]resources[\\/]bin[\\/]qoderclicn\.exe$/i.test(
-      c.exe,
-    )
+    !qoderEntry(c.exe)
   )
     return []
   const actual = await fs.realpath(c.exe).catch(() => '')

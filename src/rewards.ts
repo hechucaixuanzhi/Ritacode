@@ -1,3 +1,4 @@
+import { desktopPath } from './windowsInstalls.ts'
 import { execFile } from 'node:child_process'
 import { existsSync, realpathSync, readdirSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
@@ -48,10 +49,7 @@ function environment(a: Adapter) {
   const { SystemRoot, LOCALAPPDATA, TEMP, TMP } = process.env
   if (!SystemRoot || !LOCALAPPDATA || !['WorkBuddy', 'MiniMax Code', 'Kimi Code'].includes(a.name))
     throw Error()
-  const file =
-    a.name === 'Kimi Code'
-      ? resolve('D:/Apps/KimiCode/Kimi Code.exe')
-      : join(LOCALAPPDATA, 'Programs', a.name, a.name + '.exe')
+  const file = resolve(desktopPath(a.name as 'Kimi Code'|'MiniMax Code'|'WorkBuddy'))
   if (resolve(a.desktop).toLowerCase() !== file.toLowerCase()) throw Error()
   const real = realpathSync.native(file)
   const paths: Record<string, string> = {}

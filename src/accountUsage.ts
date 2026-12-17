@@ -1,3 +1,4 @@
+import { desktopPath } from './windowsInstalls.ts'
 import cp from 'node:child_process'
 import { nativeMiMoKey } from './mimoProfile.ts'
 import { dirname, join, isAbsolute } from 'node:path'
@@ -40,7 +41,7 @@ function official(a: Adapter) {
   const c = a.cmd
   if (!c || a.launcherOnly || a.custom || a.version === 'Demo' || !isAbsolute(a.entry)) return false
   if (a.name === 'DSH')
-    return c.node && same(join(c.exe), join('D:/deepseek/DeepSeek Harness.exe')) && c.exe === a.entry
+    return c.node && same(join(c.exe), desktopPath('DSH')) && c.exe === a.entry
   if (a.name === 'Pi Agent Desktop')
     return (
       c.rpc === 'pi' &&
@@ -54,7 +55,7 @@ function official(a: Adapter) {
     return same(c.exe, join(npm(), '@mimo-ai/cli/vendor/mimo.exe')) && c.args[0] === 'acp'
   if (a.name === 'OpenCode')
     return (
-      same(c.exe, join(local(), 'Programs/@opencode-aidesktop/resources/opencode-cli.exe')) &&
+      same(c.exe, join(desktopPath('OpenCode'),'../resources/opencode-cli.exe')) &&
       c.args[0] === 'acp'
     )
   if (a.name === 'GitHub Copilot')

@@ -1,3 +1,4 @@
+import { qoderEntry } from './windowsInstalls.ts'
 import { spawn, type ChildProcessWithoutNullStreams } from 'node:child_process'
 import { basename, dirname, join, isAbsolute } from 'node:path'
 import { getCACertificates } from 'node:tls'
@@ -58,9 +59,7 @@ function officialQoder(cmd: Command) {
     cmd.args[0] !== '--acp' ||
     cmd.args[1] !== '--permission-mode' ||
     cmd.args[2] !== 'default' ||
-    !/^D:[\\/]Apps[\\/]QwenWorkCN[\\/]\d+(?:\.\d+)+-\d+[\\/]resources[\\/]bin[\\/]qoderclicn\.exe$/i.test(
-      cmd.exe,
-    )
+    !qoderEntry(cmd.exe)
   )
     return false
   const st = lstatSync(cmd.exe, { throwIfNoEntry: false })

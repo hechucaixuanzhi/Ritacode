@@ -1,3 +1,4 @@
+import { refreshInstalls } from './windowsInstalls.ts'
 import { dictation } from './dictation.ts'
 import { execFile } from 'node:child_process'
 import {
@@ -185,6 +186,7 @@ function checkRewards() {
 }
 async function route(p: Action) {
   if (!p || typeof p.op !== 'string') throw Error('无效请求')
+  if (p.op==='refresh'&&!demo&&!testing)await refreshInstalls()
   if (p.op === 'voice') {
     if (demo || testing || process.platform !== 'win32') throw Error('请在 Windows 正式版使用语音输入')
     if (p.mode === 'start' && (quitting || suspended || !win.isFocused() || !win.isVisible()))
@@ -351,7 +353,8 @@ async function loadIcons(svc: Service) {
       }),
   )
 }
-function open() {
+async function open() {
+  if(!demo&&!testing)await refreshInstalls()
   service = new Service(root, dir, demo, push, inform, (detail) =>
     confirm(
       '本次使用 API 额度？',
@@ -531,6 +534,7 @@ if (diagnostic) {
   app
     .whenReady()
     .then(async () => {
+      await refreshInstalls()
       const svc = new Service(root, dir, false)
       await loadIcons(svc)
       const view = svc.snapshot()

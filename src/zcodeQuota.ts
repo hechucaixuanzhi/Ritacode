@@ -1,3 +1,4 @@
+import { desktopPath } from './windowsInstalls.ts'
 import { zcodeWindow, type Adapter } from './adapters.ts'
 import type { Balance, NativeRead } from './budget.ts'
 
@@ -57,7 +58,7 @@ export async function zcodeQuota(a: Adapter): Promise<NativeRead> {
     a.version === 'Demo' ||
     !a.installed ||
     ((!a.launcherOnly || a.entry || a.cmd) && !zcodeWindow(a)) ||
-    a.desktop !== 'D:/Apps/ZCode/ZCode.exe'
+    a.desktop.replaceAll('\\','/').toLowerCase() !== desktopPath('ZCode').replaceAll('\\','/').toLowerCase()
   )
     return result('未识别已安装的内置 ZCode')
   // This explicit opt-in is independent of desktop OAuth and inference keys.
