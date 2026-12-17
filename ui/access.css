@@ -1,0 +1,56 @@
+button.access-trigger.plain {
+  gap: 5px;
+}
+button.access-trigger > svg {
+  width: 17px;
+  height: 17px;
+}
+button.access-trigger[data-mode='deny'] {
+  color: var(--accent);
+}
+button.access-trigger[data-mode='full'],
+button.access-trigger[data-isolated='false'] {
+  color: var(--amber);
+  background: color-mix(in srgb, var(--amber) 10%, var(--paper));
+}
+.access-panel .access-options {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+.access-options label {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  cursor: pointer;
+}
+.access-options label:hover {
+  background: var(--soft);
+}
+.access-options label:has(:checked) {
+  background: var(--tint);
+  border-color: var(--accent);
+}
+.access-options label:has(:checked) > svg {
+  color: var(--accent);
+}
+.access-options small {
+  display: block;
+  margin-top: 2px;
+}
+.access-options input {
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+.access-panel .access-warning {
+  color: var(--amber);
+  background: color-mix(in srgb, var(--amber) 9%, var(--paper));
+  border-radius: 9px;
+  padding: 10px 14px;
+}

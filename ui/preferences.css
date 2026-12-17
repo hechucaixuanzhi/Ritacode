@@ -1,0 +1,195 @@
+.shell main > .page.preferences {
+  padding-top: 0;
+  --pref-width: 850px;
+  gap: 14px;
+  scroll-padding-top: 67px;
+}
+.preferences > * {
+  width: min(var(--pref-width), 100%);
+  margin-inline: auto;
+}
+.preferences > nav {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 7px 0 9px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.shell:not(.simple) .preferences > nav {
+  background: var(--bg);
+}
+.preferences > nav button {
+  padding: 7px 12px;
+}
+.preferences .setting {
+  padding: 19px 24px;
+  outline: none;
+  color: var(--text);
+}
+.preferences .setting h2 {
+  margin: 0;
+  font-size: 15px;
+}
+.preferences .setting p {
+  max-width: 70ch;
+  font-size: 13px;
+  line-height: 1.75;
+}
+.preferences .setting :last-child {
+  margin-bottom: 0;
+}
+.pref-row,
+.pref-filter {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 53px;
+  padding: 12px 0;
+  font-size: 13.5px;
+}
+.pref-row:first-of-type {
+  margin-top: 6px;
+}
+.pref-row:last-child {
+  padding-bottom: 2px;
+}
+.pref-row + .pref-row,
+.pref-filter {
+  border-top: 1px solid var(--line);
+}
+.pref-row > span:not(.avatar) {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.pref-row small {
+  display: block;
+  line-height: 1.6;
+  margin-top: 3px;
+  max-width: 68ch;
+}
+.pref-row select {
+  height: 34px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+.pref-row input.pref-switch {
+  flex: none;
+  appearance: none;
+  width: 35px;
+  height: 21px;
+  border-radius: 12px;
+  padding: 2px;
+  background: color-mix(in srgb, var(--muted) 48%, transparent);
+  border: 0;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.pref-switch::before {
+  content: '';
+  display: block;
+  background: white;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px #12152a2b;
+  transition: transform 0.13s;
+}
+.pref-row input.pref-switch:checked {
+  background: #6550da;
+}
+.pref-switch:checked::before {
+  transform: translateX(14px);
+}
+.pref-row:has(.pref-switch:not(:disabled)) {
+  cursor: pointer;
+}
+.pref-row .theme-options {
+  display: flex;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--soft);
+  gap: 2px;
+}
+.theme-options button {
+  padding: 5px 11px;
+  gap: 6px;
+  background: transparent;
+  border-color: transparent;
+  color: var(--muted);
+  border-radius: 7px;
+}
+.theme-options button:hover {
+  color: var(--accent);
+}
+.theme-options button[aria-pressed='true'] {
+  color: var(--accent);
+  background: var(--paper);
+  box-shadow: 0 1px 4px #1a18311c;
+  border-color: var(--line);
+}
+.pref-filter {
+  justify-content: space-between;
+}
+.pref-filter label {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  position: relative;
+}
+.pref-filter label svg {
+  position: absolute;
+  color: var(--muted);
+  left: 9px;
+  width: 15px;
+  pointer-events: none;
+}
+.pref-filter input {
+  max-width: 215px;
+  padding: 6px 10px 6px 31px;
+  background: var(--soft);
+}
+.preferences .app-billing .avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+}
+.preferences .app-billing b {
+  font-weight: 550;
+}
+.preferences .app-billing {
+  padding: 9px 0;
+  gap: 11px;
+}
+.preferences .app-billing select {
+  width: 166px;
+}
+.preferences .setting code {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+@media (max-width: 970px) {
+  .preferences .setting {
+    padding: 16px;
+  }
+  .preferences > nav button {
+    padding-inline: 8px;
+  }
+  .pref-row {
+    gap: 9px;
+  }
+}
+@media (forced-colors: active) {
+  .pref-row input.pref-switch {
+    appearance: auto;
+  }
+  .pref-switch::before {
+    display: none;
+  }
+}

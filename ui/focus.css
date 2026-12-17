@@ -1,0 +1,200 @@
+/* Keep the workspace focused on one conversation. */
+.shell {
+  --left: clamp(218px, 18vw, 264px);
+}
+.shell.no-left {
+  --left: 0px;
+}
+.shell aside {
+  padding: 0 12px 10px;
+}
+.shell .brand {
+  height: 61px;
+  padding-left: 10px;
+  font-size: 18px;
+}
+.shell .brand img {
+  width: 26px;
+  height: 26px;
+}
+.shell .quick-new {
+  min-height: 39px;
+  padding: 9px 12px;
+}
+.conversation-actions {
+  display: flex;
+  gap: 4px;
+  margin: 5px 0;
+}
+.shell .conversation-actions .new-room {
+  margin: 0;
+  flex: 1;
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 500;
+  gap: 5px;
+  padding: 8px 5px;
+  white-space: nowrap;
+  justify-content: center;
+}
+.shell .conversation-actions button:only-child {
+  justify-content: flex-start;
+  gap: 11px;
+  padding-left: 12px;
+  font-size: 13.5px;
+}
+.conversation-actions svg {
+  color: var(--muted);
+  width: 16px;
+}
+.shell .bottom-settings {
+  flex: none;
+  margin-top: auto;
+  border: none;
+  border-radius: 9px;
+  padding: 10px 12px;
+  color: var(--text);
+}
+.shell .bottom-settings svg:last-child {
+  margin-left: auto;
+  width: 14px;
+  color: var(--muted);
+}
+.shell .bottom-settings.on {
+  color: var(--accent);
+}
+.shell .workbar {
+  height: 52px;
+  gap: 5px;
+}
+.shell .work-status {
+  color: var(--muted);
+}
+.message-actions .reply-agent {
+  order: -1;
+  margin: 0 6px 0 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .turn:not(:hover, :focus-within) .message-actions button {
+    opacity: 0;
+  }
+  .turn:last-child.response .message-actions button {
+    opacity: 1;
+  }
+  .message-actions button {
+    transition: opacity 0.12s;
+  }
+}
+.shell .quick-inner {
+  width: min(100%, 724px);
+}
+.shell .welcome {
+  margin-bottom: 23px;
+}
+.shell .quick-composer,
+.shell .task-composer {
+  box-shadow: 0 4px 18px #10133b08;
+}
+.shell .quick-composer:focus-within,
+.shell .task-composer:focus-within {
+  border-color: color-mix(in srgb, var(--line) 48%, var(--accent));
+}
+.shell .session-tools .collaboration-trigger {
+  margin: 0 0 0 auto;
+  flex: none;
+  color: var(--muted);
+  gap: 5px;
+  border-radius: 8px;
+}
+.collaboration-trigger svg:last-child {
+  width: 13px;
+}
+.shell .session-tools .collaboration-trigger:is(.on, :hover, :has(+ :popover-open)) {
+  color: var(--accent);
+  background: var(--tint);
+}
+.shell .session-tools .collaboration-options {
+  margin: 0 0 6px;
+  inset: auto;
+  position: fixed;
+  position-area: top span-left;
+  justify-self: end;
+  width: 162px;
+  padding: 5px;
+  color: var(--text);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 30px #11132b24;
+  border-radius: 13px;
+}
+.shell .session-tools .collaboration-options button {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+  margin: 0;
+  padding: 9px 10px;
+  color: inherit;
+  font-size: 13px;
+  gap: 10px;
+  height: 37px;
+}
+.shell .session-tools .collaboration-options button span {
+  display: inline;
+}
+.shell .collaboration-options button svg {
+  color: var(--muted);
+}
+.shell .launch-only {
+  flex-wrap: wrap;
+}
+.launch-only .session-tools {
+  width: 100%;
+}
+.preferences [hidden] {
+  display: none !important;
+}
+.pref-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+.pref-shortcuts button {
+  padding: 12px;
+  border-radius: 11px;
+  gap: 8px;
+}
+.pref-shortcuts button svg:first-child {
+  color: var(--accent);
+}
+.pref-shortcuts button svg:last-child {
+  margin-left: auto;
+  width: 14px;
+  color: var(--muted);
+}
+.preferences .pref-row > button {
+  gap: 5px;
+}
+.preferences .pref-row > button svg {
+  width: 14px;
+}
+.shell main > .preferences {
+  padding-bottom: 30px;
+}
+@container (max-width: 625px) {
+  .pref-shortcuts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .collaboration-trigger span,
+  .collaboration-trigger svg:last-child {
+    display: none;
+  }
+  .shell .workbar {
+    padding: 0 8px;
+    gap: 3px;
+  }
+}
+@media (max-height: 720px) {
+  .shell .brand {
+    height: 48px;
+  }
+}

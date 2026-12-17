@@ -1,0 +1,43 @@
+{
+  "name": "ritacode",
+  "productName": "Ritacode",
+  "private": true,
+  "version": "0.2.0",
+  "main": "dist/main.cjs",
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "start": "npm run build && electron .",
+    "demo": "npm run build && electron . --demo",
+    "portable": "npm run build && node package.mjs",
+    "probe": "node tests/probe.mjs",
+    "setup": "node setup.mjs",
+    "e2e": "node tests/desktop.mjs"
+  },
+  "devDependencies": {
+    "@deno/win32-x64": "2.9.9",
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "electron": "^45.7.0",
+    "esbuild": "^0.28.2",
+    "highlight.js": "^11.12.0",
+    "jsonc-parser": "3.3.1",
+    "lucide-react": "^1.91.0",
+    "playwright-core": "^1.66.0",
+    "png-to-ico": "^3.0.2",
+    "prettier": "^3.10.3",
+    "rcedit": "^5.0.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "typescript": "^7.0.2"
+  },
+  "type": "module",
+  "license": "MIT",
+  "repository": "github:hechucaixuanzhi/Ritacode",
+  "description": "Windows desktop workspace for multi-agent coding, handoffs and review"
+}

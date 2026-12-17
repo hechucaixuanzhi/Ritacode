@@ -1,0 +1,342 @@
+.turn-line,
+.queued-list {
+  width: min(840px, 100% - 2 * var(--pad));
+  margin: 0 auto;
+  font-size: 12px;
+  color: var(--muted);
+  flex: none;
+}
+.queued-list {
+  border-top: 1px solid var(--line);
+}
+.turn-line,
+.queued-head,
+.queued-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.turn-line > span,
+.queued-head > span {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.turn-line button,
+.queued-list button {
+  padding: 5px 7px;
+  gap: 5px;
+  font-size: 12px;
+  flex: none;
+}
+.turn-line.checkpoint button {
+  color: var(--accent);
+  background: var(--tint);
+}
+.turn-line .spin {
+  color: var(--accent);
+}
+.queued-list button svg,
+.turn-line button svg {
+  width: 15px;
+  height: 15px;
+}
+.queued-body {
+  max-height: min(23vh, 174px);
+  overflow: auto;
+  background: var(--soft);
+  border-radius: 12px;
+  padding: 3px 10px;
+}
+.queued-row {
+  padding: 6px 0;
+}
+.queued-row + .queued-row {
+  border-top: 1px solid var(--line);
+}
+.queued-row small {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--accent);
+}
+.queued-row p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.queued-row textarea {
+  width: 100%;
+  max-height: 100px;
+  resize: vertical;
+}
+.shell .task-composer {
+  padding: 10px 12px;
+  margin: 7px auto 15px;
+  background: var(--paper);
+}
+.shell .task-composer > textarea,
+.shell .quick-composer > textarea {
+  display: block;
+  resize: none;
+  field-sizing: content;
+  height: auto;
+  min-height: 55px;
+  max-height: min(24vh, 200px);
+  font-size: 14px;
+  line-height: 1.65;
+  padding: 3px 4px 7px;
+  background: transparent;
+}
+.shell .quick-composer > textarea {
+  font-size: 16px;
+  min-height: 80px;
+  margin-bottom: 5px;
+}
+.shell .task-composer .session-tools,
+.shell .quick-composer .session-tools {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.shell .quick-actions .session-tools,
+.shell .task-composer .session-tools {
+  flex: 1;
+  min-width: 0;
+  gap: 2px;
+}
+.shell .session-tools .model-field {
+  flex: 0 1 auto;
+  max-width: min(365px, 65%);
+}
+.shell .session-tools .collaboration-trigger {
+  margin-left: auto;
+}
+.shell .task-composer .task-tools {
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+.task-files,
+.task-files label {
+  gap: 2px;
+  flex: none;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.shell .task-tools button {
+  padding: 5px;
+  height: 32px;
+  flex: none;
+}
+.shell .task-tools .primary {
+  padding: 5px 12px;
+  border-radius: 10px;
+  gap: 4px;
+}
+.task-composer .source-hint {
+  display: none;
+}
+.task-composer .task-tools > .row:last-child {
+  position: relative;
+}
+.task-composer .task-tools > .row:last-child:is(:hover, :focus-within) .source-hint {
+  display: block;
+  position: absolute;
+  right: 0;
+  bottom: 37px;
+  background: var(--soft);
+  border-radius: 6px;
+  white-space: nowrap;
+  padding: 4px 8px;
+  z-index: 2;
+}
+@container (max-width:700px) {
+  .shell .task-composer .session-tools .team-trigger span,
+  .shell .task-composer .session-tools .relay-trigger span {
+    display: none;
+  }
+  .shell .task-composer .task-tools:has(input[type='checkbox']) {
+    flex-wrap: wrap;
+  }
+  .shell .task-composer .task-tools:has(input[type='checkbox']) .session-tools {
+    order: -1;
+    flex-basis: 100%;
+  }
+}
+.model-field {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex: 1 1 225px;
+  min-width: 0;
+}
+.session-tools .model-field label,
+.new-model .model-field label {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+.shell .session-tools .model-action,
+.new-model .model-action {
+  margin: 0;
+  color: var(--muted);
+  flex: none;
+  width: 29px;
+  height: 31px;
+  padding: 5px;
+}
+.shell .session-tools .model-action:hover,
+.new-model .model-action:hover {
+  color: var(--accent);
+}
+.new-model {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 12px;
+  font-size: 13px;
+}
+.new-model .model-field select {
+  width: 100%;
+  text-overflow: ellipsis;
+  padding: 7px 29px 7px 32px;
+  appearance: none;
+}
+.new-model .model-field svg {
+  color: var(--muted);
+}
+.new-model .model-field label > svg {
+  position: absolute;
+  left: 9px;
+  pointer-events: none;
+}
+.new-model .model-field label > svg:last-child {
+  left: auto;
+  right: 9px;
+}
+.model-browser {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+.model-browser input {
+  width: 100%;
+  padding: 10px 12px;
+}
+.model-results {
+  max-height: min(52vh, 460px);
+  overflow-y: auto;
+}
+.shell .model-browser .model-results button {
+  display: flex;
+  text-align: left;
+  gap: 12px;
+  justify-content: space-between;
+  margin: 1px 0;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  padding: 9px 12px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  border-color: transparent;
+  background: transparent;
+  color: var(--text);
+  font-size: 13.5px;
+}
+.shell .model-browser .model-results button:hover {
+  background: var(--soft);
+}
+.shell .model-browser .model-results button[aria-pressed='true'] {
+  color: var(--accent);
+  background: var(--tint);
+}
+.model-results span {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+.model-results small {
+  font-size: 11.5px;
+}
+.model-results p {
+  text-align: center;
+  padding: 14px;
+}
+.quick-composer .quick-actions {
+  justify-content: flex-start;
+  gap: 6px;
+}
+.quick-composer .quick-actions > button.plain {
+  flex: none;
+  height: 32px;
+  padding: 5px;
+}
+.quick-composer .quick-actions .quick-dir {
+  max-width: 120px;
+  min-width: 0;
+  gap: 5px;
+  font-size: 12px;
+}
+.quick-composer .quick-actions .source-hint {
+  text-overflow: ellipsis;
+  overflow: hidden;
+  min-width: 0;
+  margin-right: 4px;
+}
+.quick-actions button:first-child {
+  flex: none;
+}
+.quick-actions button.primary {
+  flex: none;
+  min-width: 78px;
+}
+.shell .task-composer .session-tools .team-trigger {
+  margin: 0;
+}
+.shell .task-tools .primary:not(:disabled):active,
+.quick-composer button.primary:not(:disabled):active {
+  transform: translateY(1px);
+}
+
+@container (max-width:570px) {
+  .shell .task-composer .task-tools {
+    flex-wrap: wrap;
+  }
+  .shell .task-composer .task-tools .session-tools {
+    order: -1;
+    flex-basis: 100%;
+  }
+  .shell .session-tools .team-trigger span,
+  .shell .session-tools .relay-trigger span {
+    display: none;
+  }
+  .quick-actions .source-hint {
+    display: none;
+  }
+}
+@container (max-width:560px) {
+  .quick-actions .quick-dir span,
+  .shell .session-tools .collaboration-trigger span,
+  .shell .session-tools .collaboration-trigger svg:last-child {
+    display: none;
+  }
+}
+@container (max-width:450px) {
+  .shell .quick-actions {
+    flex-wrap: wrap;
+  }
+  .shell .quick-actions .session-tools {
+    flex-basis: 100%;
+    order: -1;
+  }
+  .shell .quick-actions .primary {
+    margin-left: auto;
+  }
+}

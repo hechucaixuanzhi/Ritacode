@@ -1,0 +1,46 @@
+.rita-voice {
+  display: inline-flex;
+  position: relative;
+  flex: none;
+  align-items: center;
+}
+.rita-voice .voice-toggle {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  justify-content: center;
+}
+.rita-voice .voice-toggle[aria-pressed='true'] {
+  color: #ed626d;
+  background: #ed626d1c;
+  border-radius: 50%;
+}
+.rita-voice .voice-tip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  right: 0;
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: max-content;
+  max-width: min(260px, 60vw);
+  color: white;
+  background: #323342;
+  box-shadow: 0 4px 16px #0002;
+  padding: 7px 11px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: normal;
+}
+.rita-voice .voice-tip button.plain {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  color: inherit;
+}
+.rita-voice .voice-tip svg {
+  width: 15px;
+  height: 15px;
+}

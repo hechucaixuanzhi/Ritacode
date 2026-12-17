@@ -1,0 +1,78 @@
+.shell .brand .daily-gift {
+  padding: 5px;
+  flex-shrink: 0;
+}
+.daily-gift svg {
+  width: 17px;
+  height: 17px;
+}
+.daily-result {
+  position: fixed;
+  top: 60px;
+  left: 12px;
+  z-index: 9999;
+  width: min(352px, calc(100vw - 24px));
+  background: var(--paper, #252630);
+  color: var(--text, #f3f3f5);
+  border: 1px solid var(--line, #444550);
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: 0 10px 35px #0003;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.daily-result > header,
+.daily-result > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 0;
+}
+.daily-result > header {
+  font-size: 15px;
+  font-weight: 600;
+}
+.daily-result header button,
+.daily-result div span {
+  margin-left: auto;
+  text-align: right;
+}
+.daily-result b {
+  font-weight: 500;
+  white-space: nowrap;
+}
+.daily-result small {
+  display: block;
+  opacity: 0.7;
+  margin-top: 9px;
+}
+.daily-result .received {
+  color: var(--green, #44b896);
+}
+.daily-result footer,
+.daily-result label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.daily-result footer {
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+  margin-top: 6px;
+}
+.daily-result footer button {
+  color: var(--accent);
+  font-size: 12px;
+  padding: 4px;
+}
+.daily-result div em {
+  display: block;
+  font-size: 11px;
+  font-style: normal;
+  color: var(--muted);
+}
+.daily-result {
+  max-height: calc(100vh - 74px);
+  overflow: auto;
+}

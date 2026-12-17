@@ -1,0 +1,483 @@
+/* The left rail keeps a full row of conversation titles until search is used. */
+.shell .brand .history-toggle {
+  margin-left: auto;
+  padding: 8px;
+  border-radius: 9px;
+}
+.history-toggle[aria-expanded='true'] {
+  color: var(--accent);
+  background: var(--tint);
+}
+.shell aside > .search {
+  margin: 0 0 10px;
+}
+.shell aside .history-search {
+  min-width: 0;
+}
+.history-search::-webkit-search-cancel-button {
+  display: none;
+}
+
+/* The two launchers stay adjacent. Additional actions use a single icon each. */
+.shell .session-tools {
+  min-width: 0;
+  align-items: center;
+}
+.shell .session-tools .picker-button,
+.new-model .picker-button {
+  margin: 0;
+  position: relative;
+  font-size: 13px;
+  color: var(--text);
+  min-width: 0;
+  padding: 4px;
+  height: 32px;
+}
+.shell .session-tools .model-field {
+  max-width: min(68%, 300px);
+  flex: 0 1 auto;
+}
+.shell .session-tools .model-field .picker-button,
+.new-model .model-field .picker-button {
+  padding-inline: 6px;
+  min-width: 0;
+  max-width: 100%;
+  flex: 0 1 auto;
+}
+.shell .session-tools .picker-button[data-trouble] {
+  color: var(--amber);
+}
+.shell .session-tools .picker-button:disabled {
+  opacity: 0.8;
+}
+.new-model .model-caption {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.app-symbol {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.app-symbol small {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  padding: 0 2px;
+  border-radius: 4px;
+  font-size: 8px;
+  line-height: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  background: var(--paper);
+  color: var(--accent);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.shell .session-tools .picker-button.session-app .avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+}
+.shell .session-tools button.picker-button:hover:not(:disabled),
+.shell .session-tools button.picker-button:has(+ .pick-strip:popover-open) {
+  color: var(--accent);
+  background: var(--soft);
+}
+.shell .session-tools button:is(.access-trigger, .tier-start, .collaboration-trigger) {
+  flex: none;
+  width: 30px;
+  height: 32px;
+  padding: 5px;
+  margin: 0;
+  color: var(--muted);
+}
+.shell .session-tools .access-trigger {
+  margin-left: auto !important;
+}
+.shell .session-tools .access-trigger[data-mode='deny'] {
+  color: var(--accent);
+}
+.shell .session-tools .access-trigger:is([data-mode='full'], [data-isolated='false']) {
+  color: var(--amber);
+}
+.shell .session-tools button:is(.access-trigger, .tier-start, .collaboration-trigger):hover {
+  color: var(--accent);
+}
+.shell .session-tools .collaboration-trigger svg:last-child {
+  display: block;
+  width: 17px;
+  height: 17px;
+}
+.shell .task-tools .handoff-now,
+.shell .turn-line .handoff-now {
+  color: var(--accent);
+  background: var(--tint);
+}
+.shell .quick-actions .source-hint {
+  display: none;
+}
+.shell .quick-actions .quick-dir {
+  max-width: 36px;
+}
+.shell .quick-actions .quick-dir span {
+  display: none;
+}
+
+/* The native popover stays above the transcript and outside its scroll area. */
+.pick-strip {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+  color: var(--text);
+  box-shadow: 0 10px 36px #11132330;
+}
+.pick-layout,
+.pick-body {
+  display: flex;
+  min-width: 0;
+  max-height: inherit;
+}
+.pick-layout:has(.pick-nav) {
+  height: 326px;
+}
+.pick-body {
+  flex: 1;
+  flex-direction: column;
+  padding: 8px;
+  gap: 6px;
+}
+.pick-nav {
+  align-content: start;
+  width: 88px;
+  flex: none;
+  padding: 10px 6px;
+  background: var(--soft);
+  border-right: 1px solid var(--line);
+  overflow: auto;
+}
+.shell .pick-strip button {
+  margin: 0;
+  padding: 8px;
+  gap: 8px;
+  background: transparent;
+  border: 1px solid transparent;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 36px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  border-radius: 9px;
+  justify-content: flex-start;
+  text-align: left;
+}
+.pick-nav button + button {
+  margin-top: 4px;
+}
+.pick-nav svg,
+.pick-search svg,
+.model-choice svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.pick-search {
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--line);
+  padding: 0 9px 6px;
+  color: var(--muted);
+}
+.shell .pick-search input[type='search'] {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  padding: 7px 0;
+  font-size: 13px;
+  border: 0;
+  box-shadow: none;
+  outline: none;
+}
+.pick-search:focus-within {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.pick-row {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  max-height: 274px;
+}
+.pick-grid {
+  align-content: start;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(165px, 100%), 1fr));
+  gap: 4px;
+}
+.pick-row > small {
+  display: block;
+  grid-column: 1/-1;
+  padding: 14px;
+  text-align: center;
+}
+.pick-row .app-symbol .avatar {
+  width: 27px;
+  height: 27px;
+  border-radius: 7px;
+}
+.pick-row .app-symbol small {
+  display: none;
+}
+.shell .pick-strip button.app-choice {
+  min-height: 52px;
+}
+.pick-row .pick-name,
+.pick-row .model-choice span {
+  flex: 1;
+  min-width: 0;
+  white-space: normal;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.pick-row button small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 400;
+  flex: none;
+}
+.pick-row .app-choice > svg:last-child,
+.pick-row .model-choice svg {
+  width: 15px;
+  height: 15px;
+  color: var(--accent);
+  flex: none;
+}
+.shell .pick-strip button:hover:not(:disabled) {
+  background: var(--soft);
+}
+.shell .pick-strip button[aria-pressed='true']:enabled {
+  background: var(--tint);
+  color: var(--accent);
+}
+.shell .pick-strip button:disabled {
+  filter: grayscale(1);
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.shell .pick-strip button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.shell .quick-composer .quick-actions button.quick-send {
+  min-width: 36px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  justify-content: center;
+}
+
+/* Keep the report readable. Technical trace, role and timing are disclosed
+   together on demand by clicking the app and model, not repeated per line. */
+.shell .room-chat .compose.room-compose {
+  padding: 10px 12px 9px;
+  border-radius: 18px;
+}
+.shell .room-chat .compose.room-compose textarea {
+  min-height: 52px;
+}
+.feed.room-feed {
+  gap: 13px;
+}
+.room-feed .bot-turn {
+  gap: 6px;
+}
+.room-feed .bot-turn + .bot-turn {
+  padding-top: 14px;
+  border-top: 1px solid color-mix(in srgb, var(--line) 65%, transparent);
+}
+.room-config .group-preference {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.step-retries > summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 12px;
+}
+.step-retries[open] {
+  display: grid;
+  gap: 12px;
+}
+.room-feed .bot-turn > .step-info:not([open]):has(+ .turn.response) > summary {
+  max-width: calc(100% - 95px);
+}
+.room-feed .bot-turn > .step-info:not([open]) + .turn.response {
+  position: relative;
+}
+.room-feed .bot-turn > .step-info:not([open]) + .turn.response > .message-actions {
+  position: absolute;
+  bottom: calc(100% + 7px);
+  right: 0;
+}
+.room-feed .step-info {
+  min-width: 0;
+}
+.step-info > summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  width: fit-content;
+  max-width: 100%;
+  padding: 3px 5px 3px 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink);
+  border-radius: 8px;
+}
+.step-info > summary b {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.step-info > summary::after {
+  content: '›';
+  opacity: 0;
+  color: var(--muted);
+  font-weight: 500;
+}
+.step-info:is([open], :hover, :focus-within) > summary::after {
+  opacity: 1;
+}
+.step-info[open] > summary::after {
+  transform: rotate(90deg);
+}
+.step-info > summary .avatar {
+  width: 23px;
+  height: 23px;
+  border-radius: 6px;
+}
+.step-info > summary svg {
+  width: 14px;
+  height: 14px;
+  color: var(--accent);
+}
+.step-history {
+  margin: 8px 0 0;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--soft);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.65;
+  max-height: min(260px, 40vh);
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.step-history .stage-clock {
+  margin-left: 8px;
+}
+.step-progress {
+  font-size: 13px;
+  color: var(--muted);
+}
+.round-status {
+  align-self: center;
+  margin-top: -6px;
+  text-align: center;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 12px;
+}
+.round-status > summary {
+  list-style: none;
+}
+.step-failure {
+  color: var(--amber);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.plan-summary > summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 13px;
+  padding: 4px 0;
+}
+.error-detail {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.error-detail > summary {
+  cursor: pointer;
+}
+.error-detail pre {
+  max-height: 120px;
+  padding: 8px;
+  white-space: pre-wrap;
+  overflow: auto;
+  color: var(--muted);
+  user-select: text;
+  font:
+    12px/1.6 Consolas,
+    monospace;
+}
+.shell .room-feed .turn.response .message-actions button {
+  opacity: 0;
+}
+.shell .room-feed .bot-turn:is(:hover, :focus-within) .turn.response .message-actions button {
+  opacity: 1;
+}
+dialog:has(.room-config),
+dialog:has(.room-create) {
+  width: min(540px, 94vw);
+}
+.room-create .row code {
+  min-width: 30px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.room-create .row button {
+  flex: none;
+}
+.room-create .row {
+  margin: 14px 0;
+}
+@media (hover: none) {
+  .shell .room-feed .turn.response .message-actions button {
+    opacity: 1;
+  }
+}
+@container (max-width:620px) {
+  .shell .quick-actions,
+  .shell .task-composer .task-tools {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+  .shell .task-composer .task-tools .session-tools,
+  .shell .quick-actions .session-tools {
+    order: -1;
+    flex-basis: 100%;
+  }
+  .shell .quick-actions .primary,
+  .shell .task-composer .task-tools > .row:last-child {
+    margin-left: auto;
+  }
+}

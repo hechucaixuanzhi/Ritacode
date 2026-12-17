@@ -1,0 +1,361 @@
+dialog:has(.cli-manager) {
+  width: min(842px, 94vw);
+  height: min(660px, 91dvh);
+  padding: 18px 22px 14px;
+  overflow: hidden;
+}
+dialog[open]:has(.cli-manager) {
+  display: flex;
+  flex-direction: column;
+}
+.cli-manager {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  margin-top: 12px;
+  font-size: 13px;
+}
+.cli-bar,
+.cli-filters,
+.cli-search,
+.cli-foot,
+.cli-buttons,
+.cli-heading,
+.cli-chat,
+.cli-dir {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 8px;
+}
+.cli-search {
+  flex: 1;
+  color: var(--muted);
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 8px 0 11px;
+  gap: 4px;
+}
+.cli-search:focus-within {
+  outline: 2px solid var(--accent);
+}
+.cli-search input {
+  border: 0;
+  flex: 1;
+  color: var(--text);
+  background: none;
+  outline: 0;
+  padding-inline: 5px;
+}
+.cli-search .plain {
+  padding: 3px;
+}
+.cli-filters {
+  gap: 4px;
+  flex-wrap: wrap;
+  padding: 12px 0;
+}
+.cli-filters .plain {
+  font-size: 12px;
+  padding: 5px 10px;
+}
+.cli-filters span {
+  font-size: 11px;
+}
+.cli-filters .plain[aria-pressed='true'] {
+  color: var(--accent);
+  background: var(--tint);
+  font-weight: 600;
+}
+.cli-body {
+  display: grid;
+  grid-template-columns: minmax(190px, 32%) minmax(0, 1fr);
+  min-height: 0;
+  border-block: 1px solid var(--line);
+}
+.cli-list,
+.cli-detail {
+  overflow: auto;
+  min-width: 0;
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+.cli-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 11px 10px 11px 0;
+  border-right: 1px solid var(--line);
+}
+.cli-item {
+  width: 100%;
+  flex: none;
+  gap: 10px;
+  justify-content: flex-start;
+  text-align: left;
+  padding: 9px 11px;
+  background: none;
+  border: 0;
+}
+.cli-item > .avatar,
+.cli-item > svg:first-child {
+  height: 26px;
+  width: 26px;
+  border-radius: 7px;
+}
+.cli-item > svg:first-child {
+  color: var(--muted);
+  padding: 2px;
+}
+.cli-item > span:not(.avatar) {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  gap: 1px;
+}
+.cli-item b,
+.cli-item small,
+.cli-dir button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cli-item small {
+  font-size: 11.5px;
+}
+.cli-item[aria-pressed='true'] {
+  color: var(--accent);
+  background: var(--tint);
+}
+.cli-item[aria-pressed='true'] small {
+  color: inherit;
+}
+.cli-item:focus-visible {
+  outline-offset: -2px;
+}
+.cli-item:disabled {
+  opacity: 0.8;
+}
+.cli-star {
+  fill: var(--accent);
+  color: var(--accent);
+}
+.cli-item .cli-star {
+  width: 14px;
+}
+.cli-detail {
+  padding: 18px 8px 12px 21px;
+  overflow-wrap: anywhere;
+}
+.cli-detail p {
+  margin: 12px 0;
+}
+.cli-heading h3 {
+  font-size: 18px;
+  line-height: 1.4;
+}
+.cli-heading .plain {
+  font-size: 12px;
+}
+.cli-chat {
+  margin-top: 13px;
+  gap: 13px;
+}
+.cli-chat .primary {
+  flex: none;
+}
+.cli-chat small {
+  line-height: 1.6;
+}
+.cli-auto,
+.cli-auto label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cli-auto {
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+.cli-auto label {
+  cursor: pointer;
+  font-size: 12px;
+}
+.cli-info {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  background: var(--soft);
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin: 15px 0 10px;
+  gap: 5px;
+}
+.cli-info > div {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  gap: 9px;
+  align-items: center;
+  min-width: 0;
+}
+.cli-info code {
+  font:
+    12px/1.6 'Cascadia Code',
+    Consolas,
+    monospace;
+  user-select: text;
+}
+.cli-info .plain,
+.cli-dir button {
+  font-size: 12px;
+  padding: 5px;
+}
+.cli-info svg,
+.cli-buttons svg,
+.cli-dir svg,
+.cli-help svg {
+  width: 15px;
+  height: 15px;
+}
+.cli-dir > small {
+  flex: none;
+}
+.cli-dir button {
+  justify-content: flex-start;
+}
+.cli-buttons {
+  margin: 8px 0 7px;
+  flex-wrap: wrap;
+}
+.cli-buttons button {
+  padding: 7px 12px;
+}
+.cli-help {
+  margin: 14px 0;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.cli-help pre {
+  font-size: 12px;
+  margin: 6px 0 0;
+  padding: 12px;
+  border-radius: 9px;
+  color: var(--text);
+  background: var(--soft);
+  user-select: text;
+  max-height: min(250px, 36vh);
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.cli-detail .cli-remove {
+  margin-top: 10px;
+  color: var(--red);
+}
+.cli-none {
+  border-block: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--muted);
+}
+.cli-none > svg {
+  width: 24px;
+  height: 24px;
+}
+.cli-foot {
+  margin-top: 12px;
+  justify-content: space-between;
+  gap: 14px;
+}
+.cli-foot > small:first-child {
+  overflow-wrap: anywhere;
+  max-height: 55px;
+  overflow: auto;
+}
+.cli-foot > small:last-child {
+  white-space: nowrap;
+}
+.cli-foot svg {
+  margin-right: 6px;
+  width: 14px;
+  height: 14px;
+}
+.cli-warn,
+.cli-detail p.cli-warn {
+  color: var(--red);
+}
+@media (max-width: 740px) {
+  dialog:has(.cli-manager) {
+    padding: 12px;
+  }
+  .cli-detail {
+    padding: 12px;
+  }
+  .cli-chat {
+    align-items: start;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .cli-item {
+    padding: 8px;
+    gap: 6px;
+  }
+  .cli-info {
+    padding: 10px;
+  }
+  .cli-filters .plain {
+    padding: 4px 7px;
+  }
+  .cli-bar {
+    flex-wrap: wrap;
+  }
+  .cli-search {
+    min-width: 155px;
+  }
+}
+@media (max-width: 570px) {
+  .cli-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(78px, 32%) minmax(0, 1fr);
+  }
+  .cli-list {
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 4px;
+  }
+  .cli-filters .plain {
+    padding: 4px;
+  }
+  .cli-foot small:last-child {
+    display: none;
+  }
+}
+
+.cli-info > div > span,
+.cli-info > div > code {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.avatar.fallback[data-agent='Codex CLI'] {
+  color: #0a745d;
+  background: #cef3e7;
+}
+.avatar.fallback[data-agent='Claude Code'] {
+  color: #993912;
+  background: #ffe3d4;
+}
+.avatar.fallback[data-agent='GitHub Copilot'] {
+  color: #353453;
+  background: #e0e4ed;
+  font-size: 0.78em;
+}
+.avatar.fallback[data-agent='Antigravity CLI'] {
+  color: #185abc;
+  background: #d9eafa;
+}

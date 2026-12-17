@@ -1,0 +1,245 @@
+.shell .sectionlabel.project-label {
+  padding: 0 0 0 9px;
+  margin-top: 8px;
+  font-weight: 550;
+}
+.project-label .plain {
+  font-size: 12px;
+  gap: 4px;
+  font-weight: 400;
+}
+.project-label .plain svg,
+.search button svg {
+  width: 15px;
+  height: 15px;
+}
+.search button {
+  padding: 1px;
+  flex: none;
+}
+.project-tree {
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+  margin-right: -6px;
+  padding-right: 2px;
+}
+.tree-heading {
+  display: flex;
+  align-items: center;
+  padding: 3px 9px 5px;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.tree-pinned {
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.tree-project + .tree-project {
+  margin-top: 6px;
+}
+.tree-group,
+.chat-row {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  position: relative;
+  border-radius: 9px;
+}
+.project-tree .tree-group .tree-folder,
+.project-tree .tree-chat,
+.project-tree .chat-row form {
+  flex: 1;
+  min-width: 0;
+}
+.project-tree .tree-folder,
+.project-tree .tree-chat {
+  padding: 7px 4px;
+  gap: 5px;
+}
+.project-tree .tree-folder {
+  font-size: 12px;
+  font-weight: 600;
+}
+.project-tree .tree-folder:disabled {
+  opacity: 1;
+}
+.project-tree .tree-folder svg,
+.project-tree .tree-heading svg {
+  margin: 0;
+  width: 14px;
+  height: 14px;
+}
+.tree-folder svg:first-child {
+  width: 12px;
+}
+.tree-folder[aria-expanded='true'] svg:first-child {
+  transform: rotate(90deg);
+}
+.tree-project[data-active='true'] .tree-folder {
+  color: var(--text);
+}
+.tree-project[data-active='true'] .tree-folder svg:nth-of-type(2) {
+  color: var(--accent);
+}
+.project-tree button.tree-action {
+  width: 24px;
+  height: 26px;
+  flex: none;
+  justify-content: center;
+  padding: 0;
+  gap: 0;
+}
+.project-tree .tree-action svg {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+}
+.project-tree .tree-new {
+  color: var(--muted);
+}
+.project-tree .tree-action:hover {
+  background: var(--tint);
+  color: var(--accent);
+}
+.project-tree .tree-chat {
+  padding-left: 21px;
+  color: var(--text);
+  font-size: 13px;
+}
+.project-tree .tree-pinned .tree-chat {
+  padding-left: 9px;
+}
+.project-tree small.tree-empty {
+  margin: 3px 2px 6px 23px;
+}
+.project-tree .tree-pinned small {
+  margin: 0;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  font-weight: 400;
+}
+.chat-row:hover,
+.tree-group:hover,
+.chat-row:has(:popover-open),
+.tree-group:has(:popover-open) {
+  background: var(--soft);
+}
+.chat-row.selected,
+.chat-row.selected:hover {
+  background: var(--paper);
+}
+.project-tree .chat-row button.tree-chat {
+  background: none;
+}
+.project-tree .tree-more {
+  opacity: 0.62;
+}
+.project-tree :is(.selected, :hover, :focus-visible) > .tree-more,
+.project-tree .tree-more:focus-visible {
+  opacity: 1;
+}
+.project-tree .chat-row input {
+  width: 100%;
+  font-size: 13px;
+  padding: 6px 9px;
+}
+.project-tree .tree-popup {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 5px;
+  border-radius: 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  min-width: 148px;
+  box-shadow: 0 6px 32px #0002;
+}
+.project-tree .tree-popup button {
+  display: flex;
+  gap: 9px;
+  color: var(--text);
+  padding: 8px 10px;
+}
+.project-tree .tree-popup button:hover {
+  color: var(--accent);
+}
+.project-tree .tree-popup svg {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+}
+.project-tree .tree-popup button:focus-visible {
+  outline-offset: -2px;
+}
+.workbar .work-folder {
+  flex: 0 2 auto;
+  max-width: 24%;
+  font-size: 12px;
+  min-width: 0;
+}
+.shell main {
+  container-type: inline-size;
+}
+@container (max-width:820px) {
+  .workbar {
+    gap: 4px;
+    padding: 0 8px;
+  }
+  .workbar .memory-trigger span {
+    display: none;
+  }
+}
+@container (max-width:700px) {
+  .workbar .work-folder,
+  .workbar > svg,
+  .workbar .access-trigger svg:last-child {
+    display: none;
+  }
+}
+@container (max-width:520px) {
+  .workbar .access-trigger span {
+    display: none;
+  }
+}
+@container (max-width:640px) {
+  .workbar .plain {
+    padding: 5px;
+  }
+  .workbar .work-status {
+    font-size: 11px;
+  }
+  .workbar .danger {
+    padding: 5px 7px;
+  }
+}
+@media (max-width: 1160px) {
+  .project-tree .tree-chat {
+    padding-left: 14px;
+  }
+  .project-tree button.tree-action {
+    width: 21px;
+  }
+  .project-tree .tree-folder {
+    gap: 3px;
+    padding-left: 0;
+  }
+}
+@media (max-height: 780px) {
+  .shell .settings,
+  .shell nav button,
+  .shell .new-room {
+    padding: 7px 10px;
+  }
+  .shell .brand {
+    height: 50px;
+  }
+  .shell .sectionlabel.project-label {
+    margin-top: 4px;
+  }
+  .shell .quick-new {
+    padding: 8px 10px;
+  }
+}

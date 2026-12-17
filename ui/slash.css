@@ -1,0 +1,66 @@
+.rita-slash {
+  position: fixed;
+  z-index: 99;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--paper);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 6px;
+  box-shadow: 0 10px 32px #0002;
+  user-select: none;
+}
+.rita-slash [role='option'] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  min-height: 40px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.rita-slash [aria-selected='true'] {
+  background: var(--tint);
+}
+.rita-slash svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  color: var(--muted);
+}
+.rita-slash [aria-selected='true'] svg {
+  color: var(--accent);
+}
+.rita-slash strong {
+  font-weight: 550;
+  white-space: nowrap;
+}
+.rita-slash span {
+  color: var(--muted);
+  font-size: 13px;
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.rita-slash code {
+  color: var(--muted);
+  background: transparent;
+  font:
+    12px Consolas,
+    monospace;
+}
+.rita-slash p {
+  margin: 8px 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.rita-slash p[role='status'] {
+  color: var(--amber);
+  position: sticky;
+  bottom: 0;
+  background: var(--paper);
+  padding: 6px;
+}

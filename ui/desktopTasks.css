@@ -1,0 +1,140 @@
+dialog:has(.desk-panel) {
+  width: min(700px, 94vw);
+}
+.desk-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+.desk-line,
+.desk-state,
+.desk-apps label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.desk-line select {
+  flex: 1;
+  text-overflow: ellipsis;
+  background-color: var(--soft);
+}
+.desk-line .plain,
+.desk-state,
+.desk-compose .desk-line small + small {
+  margin-left: auto;
+}
+.desk-line .plain {
+  padding: 4px 7px;
+  font-size: 12px;
+}
+.desk-state {
+  color: var(--accent);
+  font-size: 13px;
+}
+.desk-state[data-error='true'],
+.desk-alert {
+  color: var(--red);
+}
+.desk-stop {
+  justify-content: space-between;
+}
+.desk-stop button {
+  color: var(--amber);
+}
+.desk-record {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 12px 15px;
+  gap: 6px;
+  background: var(--soft);
+  border-radius: var(--round);
+  overflow-wrap: anywhere;
+}
+.desk-record .desk-line {
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.desk-record summary {
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+.desk-body {
+  max-height: min(28vh, 245px);
+  overflow-y: auto;
+  padding-right: 6px;
+  white-space: pre-wrap;
+  line-height: 1.75;
+  user-select: text;
+}
+.desk-record details .desk-body {
+  max-height: 14vh;
+}
+.desk-apps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  gap: 8px;
+}
+.desk-apps label {
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.desk-apps label:has(:checked) {
+  background: color-mix(in srgb, var(--tint) 42%, var(--paper));
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+}
+.desk-apps input,
+.desk-apps .avatar {
+  flex: none;
+}
+.desk-apps .avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+}
+.desk-apps small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.desk-compose {
+  border: 1px solid var(--line);
+  border-radius: var(--round);
+  padding: 10px 12px;
+}
+.desk-compose:focus-within {
+  border-color: var(--accent);
+}
+.desk-compose textarea {
+  display: block;
+  width: 100%;
+  height: clamp(78px, 12vh, 128px);
+  padding: 2px;
+  margin-bottom: 6px;
+  background: transparent;
+  border: none;
+  outline: 0;
+  resize: vertical;
+  font-size: 14px;
+}
+.desk-note {
+  line-height: 1.65;
+}
+.shell .desk-launch {
+  margin-top: 0;
+}
+.desk-launch .spin {
+  margin-left: auto;
+}
+@media (max-height: 700px) {
+  .desk-panel {
+    gap: 7px;
+  }
+  .desk-body {
+    max-height: 16vh;
+  }
+}
