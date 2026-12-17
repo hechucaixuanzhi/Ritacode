@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import { interruptedReview } from './reviewLoop.ts'
 import { ManagedGroups } from './groupRun.ts'
 import { beginAcceptance, prohibitsCommands, type Acceptance } from './acceptance.ts'
 import { clean } from './acp.ts'
@@ -77,6 +78,18 @@ function plansOnly(room: BotRoom, round: BotRound, step: BotStep) {
 // transcripts, not a copy of the expanded prompts, native tool data or credentials.
 export class Rooms {
   list: BotRoom[]
+  private interrupted = new Set<BotRoom>()
+  recoverReviews() {
+    for (const room of this.interrupted) {
+      this.interrupted.delete(room)
+      try {
+        this.managed.start(room, { kind: 'resume', id: room.id, choices: [] }, true)
+      } catch {
+        room.rounds.at(-1)!.reason = '中断后未能核对工作区，已保留进度，请检查后继续。'
+        this.save()
+      }
+    }
+  }
   managed: ManagedGroups
   // Each dispatch has its own identity. A stale preflight or cancelled native
   // prompt cannot advance a newer attempt, even within the very same round.
@@ -112,6 +125,7 @@ export class Rooms {
       }
       const last = room.rounds.at(-1)
       if (last?.state === '执行中') {
+        if (interruptedReview(room)) this.interrupted.add(room)
         for (const step of last.steps)
           if (step.state === '执行中') step.end = s.thread(actor(step)).items.length
         finish(last, '已停止', '上次运行中断，未自动续发。')

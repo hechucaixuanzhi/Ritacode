@@ -186,7 +186,7 @@ function checkRewards() {
 }
 async function route(p: Action) {
   if (!p || typeof p.op !== 'string') throw Error('无效请求')
-  if (p.op==='refresh'&&!demo&&!testing)await refreshInstalls()
+  if ((p.op === 'refresh' || p.op === 'cliScan') && !demo && !testing) await refreshInstalls()
   if (p.op === 'voice') {
     if (demo || testing || process.platform !== 'win32') throw Error('请在 Windows 正式版使用语音输入')
     if (p.mode === 'start' && (quitting || suspended || !win.isFocused() || !win.isVisible()))
@@ -354,7 +354,7 @@ async function loadIcons(svc: Service) {
   )
 }
 async function open() {
-  if(!demo&&!testing)await refreshInstalls()
+  if (!demo && !testing) await refreshInstalls()
   service = new Service(root, dir, demo, push, inform, (detail) =>
     confirm(
       '本次使用 API 额度？',
@@ -400,6 +400,7 @@ async function open() {
       '运行这个本机 Agent CLI？',
       path + '\n仅在信任该程序时继续。确认后本次启动期间可检查版本、读取帮助和打开终端。',
     )
+  if (!testing && !demo) service.rooms.recoverReviews()
   void loadIcons(service).then(push)
   if (service.prefs.autoConnect && (!testing || demo))
     void service.warm().catch((e) => log('autoconnect', e))

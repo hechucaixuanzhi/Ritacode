@@ -1,3 +1,4 @@
+import { desktopPath } from '../src/windowsInstalls.ts'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import cp from 'node:child_process'
@@ -7,7 +8,7 @@ import { readVisibleQuota, inspectDesktop } from '../src/visibleQuotaReader.ts'
 
 const app = {
   name: 'ZCode',
-  desktop: 'D:/Apps/ZCode/ZCode.exe',
+  desktop: desktopPath('ZCode'),
   launcherOnly: true,
   installed: true,
   custom: false,

@@ -13,28 +13,33 @@ const obj = (v: unknown): Row => (v && typeof v === 'object' && !Array.isArray(v
 const name = 'Qwen Code'
 const read = (status: string, balances: Balance[] = []): NativeRead => ({ name, status, balances })
 const consoleLogin = '百炼标准 API · 需单独登录百炼控制台（ritacode），API Key 不提供免费额度明细'
-const node = join(process.env.ProgramFiles || 'C:/Program Files','nodejs/node.exe')
-const modules = toolModules()
-const script = join(modules, 'bailian-cli/dist/bailian.mjs')
-// Fixed, project-managed Bailian CLI 2.23.0. Do not execute PATH, npm shims,
-// project plugins, or pass Qwen's inference credentials to this subprocess.
-const digest = new Map([
-  [script, '2621bfdb5067cd16d8bd5c96914e88b288a3dfaf75555722b806dc7e091c01c3'],
-  [
-    join(modules, 'bailian-cli-commands/dist/index.mjs'),
-    'd72385ffd20adbb74f37a0031f748d056216095821bd26ecef1658b7bd18d089',
-  ],
-  [
-    join(modules, 'bailian-cli-core/dist/index.mjs'),
-    'd961cdd5540be05161d1c5af0e29174255dab0984ca38c9f22658f621817d041',
-  ],
-  [
-    join(modules, 'bailian-cli-runtime/dist/index.mjs'),
-    '6cef1da55bd2e2a01834f5abe946df06093b28dae0921a6fb582e73571400ba6',
-  ],
-])
+const node = join(process.env.ProgramFiles || 'C:/Program Files', 'nodejs/node.exe')
+let selectedModules: string | undefined
+function bailianTools() {
+  const modules = (selectedModules ??= toolModules())
+  const script = join(modules, 'bailian-cli/dist/bailian.mjs')
+  // Fixed, project-managed Bailian CLI 2.23.0. Do not execute PATH, npm shims,
+  // project plugins, or pass Qwen's inference credentials to this subprocess.
+  const digest = new Map([
+    [script, '2621bfdb5067cd16d8bd5c96914e88b288a3dfaf75555722b806dc7e091c01c3'],
+    [
+      join(modules, 'bailian-cli-commands/dist/index.mjs'),
+      'd72385ffd20adbb74f37a0031f748d056216095821bd26ecef1658b7bd18d089',
+    ],
+    [
+      join(modules, 'bailian-cli-core/dist/index.mjs'),
+      'd961cdd5540be05161d1c5af0e29174255dab0984ca38c9f22658f621817d041',
+    ],
+    [
+      join(modules, 'bailian-cli-runtime/dist/index.mjs'),
+      '6cef1da55bd2e2a01834f5abe946df06093b28dae0921a6fb582e73571400ba6',
+    ],
+  ])
+  return { script, digest }
+}
 const equal = (x: string, y: string) => x.toLowerCase() === y.toLowerCase()
 async function trusted() {
+  const { digest } = bailianTools()
   if (!equal(await fs.realpath(node), node)) return false
   for (const [file, expected] of digest) {
     if (!equal(await fs.realpath(file), file) || (await fs.stat(file)).size > 4 * 1024 * 1024)
@@ -122,6 +127,7 @@ const domestic = ['--console-region', 'cn-beijing', '--console-site', 'domestic'
 const loginTimeout = 5 * 60_000
 let loginPending = false
 function command(args: string[], signal: AbortSignal): Promise<unknown> {
+  const { script } = bailianTools()
   const login = args[0] === 'auth' && args[1] === 'login'
   const catalog = args[0] === 'usage' && args[1] === 'free'
   const env: NodeJS.ProcessEnv = { NO_COLOR: '1', BAILIAN_CONFIG_DIR: profileDir }

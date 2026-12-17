@@ -1,4 +1,4 @@
-import { desktopPath,cliDirs } from './windowsInstalls.ts'
+import { desktopPath, cliDirs } from './windowsInstalls.ts'
 import { execFile } from 'node:child_process'
 import { isClaudeDeepSeek } from './claudeModels.ts'
 import { isMiMoApi } from './mimoProfile.ts'
@@ -101,7 +101,11 @@ export function nativeEnv(command: Command, base = process.env) {
   return env
 }
 function file(p: string) {
-  return !!(p && isAbsolute(p) && statSync(p, { throwIfNoEntry: false })?.isFile())
+  try {
+    return !!(p && isAbsolute(p) && statSync(p, { throwIfNoEntry: false })?.isFile())
+  } catch {
+    return false
+  }
 }
 function version(path: string) {
   try {
@@ -119,6 +123,13 @@ function qoderPaths(base: string) {
   } catch {
     return []
   }
+}
+function isPackagePrefix(dir: string) {
+  return (
+    /[\\/](?:npm|pnpm|pnpm-global)$/i.test(dir) ||
+    dir === process.env.npm_config_prefix ||
+    dir === process.env.NPM_CONFIG_PREFIX
+  )
 }
 export function codexEntries(
   user = homedir(),
@@ -142,16 +153,16 @@ export function discover(
   overrides: Partial<Record<Name, string>> = {},
   demo = false,
 ): Adapter[] {
-  if(!demo)zcodeApp=desktopPath('ZCode')
-  const dirs=cliDirs()
+  if (!demo) zcodeApp = desktopPath('ZCode')
+  const dirs = cliDirs()
   const user = homedir(),
-    prog = join(process.env.LOCALAPPDATA || join(user, 'AppData/Local'), 'Programs'),
     npm = join(process.env.APPDATA || join(user, 'AppData/Roaming'), 'npm/node_modules')
   const native = join(root, 'native/node_modules'),
     wb = join(native, '@tencent-ai/codebuddy-code'),
     mm = join(native, '@minimax-ai/code'),
     mi = join(npm, '@mimo-ai/cli')
-  const dsh = desktopPath('DSH'), oc=dirname(desktopPath('OpenCode'))
+  const dsh = desktopPath('DSH'),
+    oc = dirname(desktopPath('OpenCode'))
   const node = [
     join(process.env.ProgramFiles || 'C:/Program Files', 'nodejs/node.exe'),
     ...dirs.map((p) => join(p, 'node.exe')),
@@ -177,7 +188,7 @@ export function discover(
     { desktop: string; list: string[]; args: string[]; bin?: string; pkg?: string; help: string }
   > = {
     'Codex CLI': {
-      bin:'codex',
+      bin: 'codex',
       desktop: '',
       pkg: codex,
       list: codexEntries(),
@@ -185,7 +196,7 @@ export function discover(
       help: '使用 Codex CLI 的 ChatGPT 登录。临时只读任务，近期对话由 Rita 传递。',
     },
     'Claude Code': {
-      bin:'claude',
+      bin: 'claude',
       desktop: '',
       pkg: claude,
       list: [join(claude, 'bin/claude.exe'), join(user, '.local/bin/claude.exe')],
@@ -193,7 +204,7 @@ export function discover(
       help: '按 Claude Code 用户配置使用 DeepSeek API 或原生 OAuth，仅用于文本对话和复核。',
     },
     'Qwen Code': {
-      bin:'qwen',
+      bin: 'qwen',
       desktop: '',
       pkg: qwen,
       list: [join(qwen, 'cli-entry.js'), join(qwen, 'cli.js'), join(local, 'qwen-code/bin/qwen.exe')],
@@ -201,14 +212,14 @@ export function discover(
       help: '独立 Qwen Code CLI，使用本机原生登录和模型配置，与千问办公分开管理。',
     },
     'GitHub Copilot': {
-      bin:'copilot',
+      bin: 'copilot',
       desktop: '',
       list: [join(local, 'GitHubCopilotCLI/copilot.exe')],
       args: ['--acp', '--no-auto-update'],
       help: '使用 GitHub Copilot CLI，需在原生终端中登录并具有可用权益。',
     },
     'Antigravity CLI': {
-      bin:'agy',
+      bin: 'agy',
       desktop: '',
       list: [join(local, 'agy/bin/agy.exe')],
       args: ['acp'],
@@ -228,7 +239,7 @@ export function discover(
       help: '使用千问办公内置 Qoder CLI 国内版，需单独核对登录与权益。',
     },
     'Pi Agent Desktop': {
-      bin:'pi',
+      bin: 'pi',
       desktop: desktopPath('Pi Agent Desktop'),
       list: [join(pi, 'dist/bundle/cli.js')],
       pkg: pi,
@@ -236,7 +247,7 @@ export function discover(
       help: 'Pi CLI · 使用桌面专用配置目录，仅聊天。请核对模型与费用来源。',
     },
     StepCode: {
-      bin:'step',
+      bin: 'step',
       desktop: desktopPath('StepCode'),
       list: [join(step, 'step.exe')],
       pkg: step,
@@ -265,7 +276,11 @@ export function discover(
     WorkBuddy: {
       bin: 'codebuddy',
       desktop: desktopPath('WorkBuddy'),
-      list: [join(wb, 'bin/codebuddy'),join(npm,'@tencent-ai/codebuddy-code/bin/codebuddy'), join(user, '.local/bin/codebuddy.exe')],
+      list: [
+        join(wb, 'bin/codebuddy'),
+        join(npm, '@tencent-ai/codebuddy-code/bin/codebuddy'),
+        join(user, '.local/bin/codebuddy.exe'),
+      ],
       args: ['--acp', '--permission-mode', 'default'],
       pkg: wb,
       help: '使用国内个人账号。体验版可能没有 CLI 权益，需核对套餐与积分。',
@@ -273,7 +288,11 @@ export function discover(
     'MiniMax Code': {
       bin: 'mcode',
       desktop: desktopPath('MiniMax Code'),
-      list: [join(mm, 'cli.js'),join(npm,'@minimax-ai/code/cli.js'), join(user, '.local/bin/mcode.exe')],
+      list: [
+        join(mm, 'cli.js'),
+        join(npm, '@minimax-ai/code/cli.js'),
+        join(user, '.local/bin/mcode.exe'),
+      ],
       args: ['acp'],
       pkg: mm,
       help: '使用 MiniMax 官方 CLI，需核对登录区域和 Token Plan。',
@@ -309,14 +328,19 @@ export function discover(
       (custom ? overrides[name] : undefined) ||
       [
         ...c.list,
-        ...dirs.flatMap(dir=>{
-          const candidates=c.bin?[join(dir,c.bin+'.exe')]:[]
-          if(!/^(?:npm|pnpm|pnpm-global)$/i.test(dir.split(/[\\/]/).at(-1)!) && dir!==process.env.npm_config_prefix && dir!==process.env.NPM_CONFIG_PREFIX)return candidates
-          const modules=join(dir,'node_modules')
-          for(const target of c.list){
-            if(target.startsWith(npm+'\\')) candidates.push(join(modules,target.slice(npm.length+1)))
+        ...dirs.flatMap((dir) => {
+          const candidates = c.bin ? [join(dir, c.bin + '.exe')] : []
+          if (!isPackagePrefix(dir)) return candidates
+          const modules = join(dir, 'node_modules')
+          for (const target of c.list) {
+            if (target.startsWith(npm + '\\'))
+              candidates.push(join(modules, target.slice(npm.length + 1)))
           }
-          if(name==='OpenCode')candidates.push(join(modules,'opencode-windows-x64/bin/opencode.exe'),join(modules,'opencode-ai/node_modules/opencode-windows-x64/bin/opencode.exe'))
+          if (name === 'OpenCode')
+            candidates.push(
+              join(modules, 'opencode-windows-x64/bin/opencode.exe'),
+              join(modules, 'opencode-ai/node_modules/opencode-windows-x64/bin/opencode.exe'),
+            )
           return candidates
         }),
       ].find(file) ||

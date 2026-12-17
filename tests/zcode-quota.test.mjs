@@ -1,3 +1,4 @@
+import { desktopPath } from '../src/windowsInstalls.ts'
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { relevantBalances } from '../src/budget.ts'
@@ -7,7 +8,7 @@ import { walletSources } from '../src/walletSources.ts'
 
 const desktop = {
   name: 'ZCode',
-  desktop: 'D:/Apps/ZCode/ZCode.exe',
+  desktop: desktopPath('ZCode'),
   installed: true,
   launcherOnly: true,
   custom: false,

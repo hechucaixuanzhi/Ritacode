@@ -1,3 +1,4 @@
+import { desktopPath } from '../src/windowsInstalls.ts'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import cp from 'node:child_process'
@@ -15,7 +16,7 @@ const entry = join(roaming, 'npm/node_modules/@earendil-works/pi-coding-agent/di
 const exe = join(process.env.ProgramFiles || 'C:/Program Files', 'nodejs/node.exe')
 const pi = { name: 'Pi Agent Desktop', entry, cmd: { exe, args: [entry], rpc: 'pi' } }
 const adapter = (name, path, cmd) => ({ name, entry: path, cmd: { exe: path, args: [], ...cmd } })
-const dsh = adapter('DSH', join('D:/deepseek/DeepSeek Harness.exe'), { node: true })
+const dsh = adapter('DSH', desktopPath('DSH'), { node: true })
 const github = adapter('GitHub Copilot', join(local, 'GitHubCopilotCLI/copilot.exe'), {
   args: ['--acp', '--no-auto-update'],
 })

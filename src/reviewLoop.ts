@@ -1,3 +1,4 @@
+import type { BotRoom } from './types.ts'
 import { createHash } from 'node:crypto'
 import { Script } from 'node:vm'
 
@@ -113,4 +114,36 @@ export function fileIssues(path: string, content: string, closed: boolean, commo
     return ['脚本语法错误 ' + (e as Error).message.slice(0, 150)]
   }
   return []
+}
+
+export function interruptedReview(room: BotRoom, now = Date.now()) {
+  const r = room.rounds.at(-1)
+  const sc = r?.schedule
+  const step = r?.steps.at(-1)
+  return !!(
+    room.managed &&
+    !room.archived &&
+    room.access === 'auto' &&
+    room.isolated === true &&
+    r?.managed &&
+    r.state === '执行中' &&
+    offlineFormat(r.task) &&
+    step?.node === '$review' &&
+    step.planOnly &&
+    step.state === '执行中' &&
+    step.startedAt &&
+    now >= step.startedAt &&
+    now - step.startedAt < 30 * 60_000 &&
+    r.steps.filter((x) => x.state === '执行中').length === 1 &&
+    sc &&
+    !sc.recoveredAt &&
+    sc.plan?.length &&
+    sc.plan.every(
+      (p) =>
+        Object.hasOwn(sc.results, p.id) &&
+        (!p.files.length ||
+          (sc.stamps?.[p.id]?.length === p.files.length && sc.stamps[p.id].every(Boolean))),
+    ) &&
+    sc.plan.some((p) => p.files.length)
+  )
 }

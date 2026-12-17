@@ -147,7 +147,8 @@ function AppIcon({ a }: { a: AgentView }) {
 }
 
 function unavailable(a: AgentView) {
-  if (!a.ready || a.launcherOnly) return a.installed ? '仅可启动' : '未安装'
+  if (!a.ready || a.launcherOnly)
+    return a.installed ? (a.launcherOnly ? '仅可启动' : '已安装 · 缺少 CLI') : '未安装'
   if (a.regionRestricted) return '地区受限'
   if (a.auth === '需登录' || a.auth === '缺少模型') return a.auth
   if (a.auth === '连接失败' && !a.open && a.warm !== '在线') return '连接失败'

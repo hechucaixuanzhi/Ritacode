@@ -1,3 +1,4 @@
+import { desktopPath } from '../src/windowsInstalls.ts'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { DesktopQuotaMonitor } from '../src/desktopQuota.ts'
@@ -7,7 +8,7 @@ const z = {
   name: 'ZCode',
   installed: true,
   version: '4.2.1',
-  desktop: 'D:/Apps/ZCode/ZCode.exe',
+  desktop: desktopPath('ZCode'),
   entry: '',
   launcherOnly: true,
   custom: false,

@@ -1905,6 +1905,10 @@ export class Service {
               (d) => v.path + ' · ' + d,
             ),
           )
+        if (slot.defects.length && live() && !this.simulated) {
+          slot.localRejection = true
+          return { stopReason: 'local_rejection' }
+        }
         if (slot.defects.length)
           request += '\n本地核验发现以下问题，请退回相应步骤：' + JSON.stringify(slot.defects)
       }
@@ -2461,6 +2465,10 @@ export class Service {
       )
       c = recovery.replacement ?? c
       if (this.clients.get(t.id) !== c) return
+      if (r?.stopReason === 'local_rejection' && this.rooms.managed.slot(t)?.localRejection) {
+        this.add(t, 'note', '本地验收未通过，直接退回修复，未发送复审请求。')
+        return false
+      }
       if (r?.stopReason !== 'end_turn') this.add(t, 'note', r?.stopReason || '原生端未提供完成原因')
       if (Number.isSafeInteger(r?.usage?.totalTokens) && r.usage.totalTokens >= 0) {
         this.add(t, 'usage', '本轮原生报告 ' + r.usage.totalTokens + ' tokens')

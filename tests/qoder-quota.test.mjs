@@ -1,3 +1,4 @@
+import { desktopPath } from '../src/windowsInstalls.ts'
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import cp from 'node:child_process'
@@ -7,7 +8,7 @@ import { Writable } from 'node:stream'
 import { walletSources, qoderBalances } from '../src/walletSources.ts'
 import { usable, unavailableFunds } from '../src/budget.ts'
 
-const entry = join('D:/Apps/QwenWorkCN/2.6.1-26121404/resources/bin/qoderclicn.exe')
+const entry = join(desktopPath('千问办公'), '../2.6.1-26121404/resources/bin/qoderclicn.exe')
 const adapter = {
   name: '千问办公',
   entry,

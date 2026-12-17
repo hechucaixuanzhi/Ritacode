@@ -1,3 +1,4 @@
+import { refreshInstalls, toolModules } from '../src/windowsInstalls.ts'
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import cp from 'node:child_process'
@@ -8,8 +9,9 @@ import { join } from 'node:path'
 import { loginBailian, qwenBalances, qwenCatalog, qwenPlan, qwenQuota } from '../src/qwenQuota.ts'
 import { relevantBalances } from '../src/budget.ts'
 
-const node = join('C:/Program Files/nodejs/node.exe')
-const script = join('D:/Apps/Ritacode/tools/bailian/node_modules/bailian-cli/dist/bailian.mjs')
+await refreshInstalls()
+const node = join(process.env.ProgramFiles || 'C:/Program Files','nodejs/node.exe')
+const script = join(toolModules(), 'bailian-cli/dist/bailian.mjs')
 const isolated = join(process.env.LOCALAPPDATA || join(homedir(), 'AppData/Local'), 'Ritacode/bailian')
 const entry = join(
   process.env.APPDATA || join(homedir(), 'AppData/Roaming'),

@@ -1,3 +1,4 @@
+import { setTimeout as delay } from 'node:timers/promises'
 import { randomUUID } from 'node:crypto'
 import { offlineFormat, rejection, missingPayload, type Revision } from './reviewLoop.ts'
 import {
@@ -38,6 +39,7 @@ import {
 // Persist only the plan and offsets into normal message ranges. A checkpoint is
 // inert on startup. No prompt is reissued until the user explicitly continues.
 export type GroupSchedule = {
+  recoveredAt?: number
   exactFiles?: boolean
   preference?: GroupPreference
   plan?: GroupStep[]
@@ -71,6 +73,7 @@ type Slot = {
   draft?: WorkDraft
   filesOnly: boolean
   inputs: string[]
+  localRejection?: boolean
   defects?: string[]
   closedMesh?: boolean
   commonJS?: boolean
@@ -88,6 +91,7 @@ type Run = {
   round: Round
   accept: Acceptance
   cwd: string
+  stopWaiting: AbortController
   slots: Map<string, Slot>
   avoid: Set<string>
   drafts: Map<string, WorkDraft>
@@ -152,7 +156,7 @@ export class ManagedGroups {
       access: t.access,
     }
   }
-  start(room: BotRoom, p: Extract<RoomCommand, { kind: 'task' | 'resume' }>) {
+  start(room: BotRoom, p: Extract<RoomCommand, { kind: 'task' | 'resume' }>, recovering = false) {
     const last = room.rounds.at(-1)
     check(
       !this.s.closed && !room.archived && last?.state !== '执行中' && !this.runs.has(room.id),
@@ -185,6 +189,10 @@ export class ManagedGroups {
             )
           })
           .map((x) => x.id)
+        if (recovering) {
+          check(!changed.length, '文件已变化，未自动恢复复审')
+          round.schedule.recoveredAt = Date.now()
+        }
         if (changed.length) {
           for (const id of invalidatedGroupSteps(round.schedule.plan, changed))
             delete round.schedule.results[id]
@@ -243,6 +251,7 @@ export class ManagedGroups {
       round,
       accept,
       cwd,
+      stopWaiting: new AbortController(),
       slots: new Map(),
       avoid: new Set(),
       drafts: new Map(),
@@ -301,6 +310,7 @@ export class ManagedGroups {
   private end(run: Run, state: '已暂停' | '已停止' | '完成', reason: string) {
     if (!this.live(run)) return
     this.runs.delete(run.room.id)
+    run.stopWaiting.abort()
     clearInterval(run.timer)
     run.round.state = state
     if (state === '完成') run.round.verification = reason
@@ -351,6 +361,8 @@ export class ManagedGroups {
       { room, round } = run
     const note = round.schedule
     const tried = new Set<string>()
+    const reconnect = new Set<string>()
+    let waits = 0
     let problem = ''
     for (;;) {
       check(this.live(run), '任务已取消')
@@ -391,6 +403,22 @@ export class ManagedGroups {
         // A sibling may currently own our only replacement. Reconsider
         // after that job finishes, without retrying the failed provider.
         if (!choice && busy.size && tried.size < 5) return
+        // Only retry failures before sending. A lost response is not permission to replay a job.
+        if (!choice && reconnect.size && waits < 2 && room.access === 'auto' && !s.demo) {
+          round.reason = '连接中断，等待自动重连'
+          this.save()
+          await delay([5000, 20000][waits++], undefined, { signal: run.stopWaiting.signal })
+          check(this.live(run), '任务已取消')
+          await s.refreshForDispatch()
+          check(this.live(run), '任务已取消')
+          for (const key of reconnect) {
+            run.avoid.delete(key)
+            tried.delete(key)
+          }
+          reconnect.clear()
+          delete round.reason
+          continue
+        }
         throw Error(
           tierLabels[tier] +
             ' 暂无可用人选，已保留进度' +
@@ -442,6 +470,7 @@ export class ManagedGroups {
       const alive = () => this.live(run) && run.slots.get(t.id) === slot && !slot.timedOut
       run.slots.set(t.id, slot)
       round.steps.push(step)
+      let submitted = false
       this.save()
       try {
         await s.connectGroup(t, choice.model, alive)
@@ -466,11 +495,29 @@ export class ManagedGroups {
         await s.preflight([task])
         check(validate().c === c, '连接已变化')
         const recovery = s.recovery(t, task)
+        submitted = true
         const ok = await s.run(t, c, task, round.task, undefined, undefined, recovery, alive)
         check(alive(), slot.timedOut || '任务已取消')
         step.end = t.items.length
         const reply = message(t, step)
         check(!slot.blocked && !recovery.blocked, '当前操作已被拒绝，未更换应用绕过权限')
+        if (node === '$review' && slot.localRejection && slot.defects?.length) {
+          const ids = note
+            .plan!.filter((p) =>
+              p.files.some((f) =>
+                slot.defects!.some((d) => d.startsWith(f.replaceAll('\\', '/') + ' · ')),
+              ),
+            )
+            .map((p) => p.id)
+          check(ids.length, '本地核验未通过')
+          const value = parse(
+            JSON.stringify({ decision: 'redo', ids, summary: '请修复本地验收发现的问题。' }),
+            choice,
+          )
+          step.role = '本地验收退回'
+          step.state = '完成'
+          return { value, choice, step, defects: slot.defects }
+        }
         check(
           ok && reply,
           t.items.slice(step.from).findLast((x) => x.kind === 'note')?.value || '执行中断或没有回复',
@@ -485,6 +532,13 @@ export class ManagedGroups {
         step.error = problem
         step.state = '失败'
         if (slot.blocked || forbidden.test(problem)) throw Error(problem)
+        if (
+          !submitted &&
+          /ECONNRESET|ENETUNREACH|ETIMEDOUT|ECONNREFUSED|EAI_AGAIN|socket hang up|网络中断|连接超时|断开连接|连接中断/i.test(
+            problem,
+          )
+        )
+          reconnect.add(choiceKey(choice))
         if (slot.draft) run.drafts.set(node, slot.draft)
         run.avoid.add(choiceKey(choice))
       } finally {

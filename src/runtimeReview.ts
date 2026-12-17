@@ -14,6 +14,15 @@ const tools = join(root, 'validation')
 const check = (ok: unknown, reason: string) => {
   if (!ok) throw Error(reason)
 }
+export function failureLine(line: string) {
+  const l = line.trim().replace(/\x1b\[[0-9;]*m/g, '')
+  return (
+    /^(?:FAIL(?:ED)?\b|AssertionError|error:|✗|✖|失败)(?![ :：=]*0\b)/i.test(l) ||
+    /(?:^|[\s,;，])(?:[1-9]\d*\s+(?:tests? )?failed\b|(?:失败|failed|failures?|fail)\s*[:：=]?\s*[1-9]\d*\b)/i.test(
+      l,
+    )
+  )
+}
 async function runTests(content: string, required: boolean, signal: AbortSignal) {
   const dir = await mkdtemp(join(tmpdir(), 'rita-verify-'))
   try {
@@ -51,9 +60,7 @@ async function runTests(content: string, required: boolean, signal: AbortSignal)
         },
         (err, out, stderr) => {
           const text = (stderr + '\n' + out).replaceAll(dir, '<验收目录>').trim()
-          const lines = text
-            .split('\n')
-            .filter((l) => /^(FAIL[: ]|AssertionError|error:|✗|失败)/i.test(l))
+          const lines = text.split('\n').filter(failureLine)
           if (err || lines.length)
             reject(
               Error(
@@ -85,10 +92,42 @@ async function interact(page: Page, task: string) {
   const toggle = find(/播放|暂停|继续|启动|运行|play|pause|▶|⏸/i)
   if (/暂停|播放|重播|回放/.test(task)) {
     check(await toggle.isVisible(), '未找到可操作的播放或暂停按钮，请使用有名称的按钮')
+    const playbackState = () =>
+      page.evaluate(() =>
+        JSON.stringify([
+          ...Array.from(document.querySelectorAll('button,[role=button]'), (el) => [
+            el.textContent,
+            el.getAttribute('aria-label'),
+            el.getAttribute('aria-pressed'),
+            el.getAttribute('title'),
+            el.getAttribute('data-state'),
+          ]),
+          ...Array.from(
+            document.querySelectorAll('video,audio'),
+            (el) => (el as HTMLMediaElement).paused,
+          ),
+          ...document.getAnimations().map((a) => a.playState),
+        ]),
+      )
+    const before = await playbackState()
     await toggle.click()
+    await page.mouse.move(0, 0)
     await page.waitForTimeout(350)
-    await toggle.click()
-    notes.push('播放/暂停点击')
+    if (before === (await playbackState())) {
+      const frame = await page.screenshot()
+      await page.waitForTimeout(400)
+      const moving = !frame.equals(await page.screenshot())
+      await toggle.click()
+      await page.mouse.move(0, 0)
+      await page.waitForTimeout(350)
+      const next = await page.screenshot()
+      await page.waitForTimeout(400)
+      check(
+        moving !== !next.equals(await page.screenshot()) || before !== (await playbackState()),
+        '播放与暂停切换后未检测到状态或运动变化',
+      )
+    } else await toggle.click()
+    notes.push('播放控件发生状态或运动变化')
   }
   if (/拖.{0,3}进度|进度条/.test(task)) {
     const seek = page.locator('input[type=range]:visible').first()
@@ -209,11 +248,19 @@ async function render(svg: boolean, body: string, task: string, signal: AbortSig
       }
     } else {
       check(
-        await page
-          .locator('body')
-          .evaluate(
-            (e) => !!(e as HTMLElement).innerText.trim() || !!e.querySelector('canvas,svg,video,img'),
-          ),
+        await page.locator('body').evaluate(
+          (e) =>
+            !!(e as HTMLElement).innerText.trim() ||
+            Array.from(e.querySelectorAll('canvas,svg,video,img')).some((el) => {
+              const rect = el.getBoundingClientRect()
+              return (
+                rect.width > 0 &&
+                rect.height > 0 &&
+                el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) &&
+                (!(el instanceof HTMLImageElement) || el.naturalWidth > 0)
+              )
+            }),
+        ),
         '页面无内容',
       )
       feedback = await interact(page, task)

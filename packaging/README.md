@@ -1,6 +1,6 @@
 # Windows x64 installer
 
-Build from a fresh checkout on Windows x64 with Node.js 24, .NET Framework 4.x and Unicode NSIS. The published 0.2.0 build uses the electron-builder NSIS 3.0.4.1 toolchain. Set MAKENSIS to the full path of makensis.exe if it is not on PATH.
+Build from a fresh checkout on Windows x64 with Node.js 24, .NET Framework 4.x and Unicode NSIS. The Windows workflow uses the electron-builder NSIS 3.0.4.1 toolchain. Set MAKENSIS to the full path of makensis.exe if it is not on PATH.
 
 ```powershell
 npm ci

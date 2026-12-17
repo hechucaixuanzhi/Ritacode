@@ -18,6 +18,7 @@ jobs:
           node-version: 24
       - run: npm ci --ignore-scripts --no-audit
       - run: npm run build
+      - run: node --test tests/portable.test.mjs
       - run: node node_modules/electron/install.js
       - name: Build installer
         run: |

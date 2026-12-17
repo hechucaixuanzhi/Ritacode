@@ -1,3 +1,4 @@
+import { desktopPath } from '../src/windowsInstalls.ts'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -30,7 +31,7 @@ function setup(t) {
   t.after(() => scope.close())
 
   // Use a fictitious installed version. Never launch an executable or read a local account.
-  const exe = join('D:/Apps/QwenWorkCN/99.99.99-99999999/resources/bin/qoderclicn.exe')
+  const exe = join(desktopPath('千问办公'), '../99.99.99-99999999/resources/bin/qoderclicn.exe')
   const stat = fs.lstatSync
   const real = fs.realpathSync.native
   t.mock.method(fs, 'lstatSync', (p, ...rest) => stat(p === exe ? bundle : p, ...rest))

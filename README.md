@@ -14,7 +14,7 @@
 
 你让一个模型写了页面，想换另一个模型审查，却又得解释一遍需求、文件位置和上次测试失败的原因。Ritacode 把这些信息留在同一个项目里。你可以自己换助手，也可以让群聊里的主控模型拆解任务、分配工作、检查结果。
 
-**当前版本为 0.2.0 预览版。** 可以先用模拟模式体验流程。正式执行需要你自己的客户端、CLI 或服务账号，部分适配器仍依赖特定的 Windows 安装路径。
+**当前版本为 0.2.1 预览版。** 可以先用模拟模式体验流程。正式执行需要你自己的客户端、CLI 或服务账号。无需 D 盘。
 
 ## 两种工作方式
 
@@ -48,7 +48,7 @@ flowchart LR
 
 ### 直接安装
 
-**[下载 Ritacode 0.2.0 · Windows x64 安装包](https://github.com/hechucaixuanzhi/Ritacode/releases/download/v0.2.0/Ritacode-Setup-0.2.0-x64.exe)** · [发布说明与 SHA-256](https://github.com/hechucaixuanzhi/Ritacode/releases/tag/v0.2.0)
+**[下载 Ritacode 0.2.1 · Windows x64 安装包](https://github.com/hechucaixuanzhi/Ritacode/releases/download/v0.2.1/Ritacode-Setup-0.2.1-x64.exe)** · [发布说明与 SHA-256](https://github.com/hechucaixuanzhi/Ritacode/releases/tag/v0.2.1)
 
 安装后从开始菜单打开 **Ritacode Demo** 可试用模拟助手，打开 **Ritacode** 则连接自己的工具。安装包自带 Electron，无需自行编译。程序未签名，Windows 可能提示未知发布者，请核对下载来源和校验值。
 
@@ -108,7 +108,11 @@ npm start
 | 后台福利 | 尝试检查 WorkBuddy、MiniMax Code、豆包工作、ZCode、Kimi Code 的免费活动。不会为签到还原窗口，应用休眠、入口变化或活动未开放时可能无法领取。 |
 | 额度 | 来源包括供应商接口、CLI、后台已加载的页面和手动记录。未知余额不代表免费，实际扣费以供应商账单为准。 |
 
-部分入口使用固定路径，例如 `D:/Apps/ZCode/ZCode.exe`。如果应用未被识别，请先核对 [应用发现规则](src/adapters.ts) 和 [CLI 发现逻辑](src/cliDiscovery.ts)。语音输入需要普通话识别包和桌面应用麦克风权限。部分网页验收需要本机安装 Edge。
+启动和刷新时，Ritacode 从 Windows 注册表、开始菜单、桌面快捷方式、常用安装目录和本地固定盘查找支持的应用。CLI 会检查 PATH、用户目录、npm 等常见安装位置。安装新工具后可用 `/cli` 重新扫描。修改系统 PATH 后请从托盘完全退出再打开。只安装桌面端的用户可能仍需单独安装相应 CLI。识别到程序并不代表已登录、有额度或已通过调用验证。
+
+无人值守群聊会重试派单前的暂时网络故障。对于隔离的离线文件任务，若程序在复审中意外退出，30 分钟内重开可核对文件指纹，符合条件时自动恢复一次，后续复审或返工可能消耗额度。手动停止、暂停和文件变化不会触发此恢复。本地验收明确失败时先退回对应步骤，修好后再向总控请求复审。
+
+语音输入需要普通话识别包和桌面应用麦克风权限。部分网页验收需要本机安装 Edge。
 
 ### 数据与权限
 
