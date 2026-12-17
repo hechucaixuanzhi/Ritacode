@@ -131,7 +131,7 @@ export function desktopPath(name: keyof typeof products) {
   const paths = installCandidates(name)
   return (
     paths.find(file) ||
-    (name === '豆包工作' ? paths[1] : paths[0]) ||
+    (name === '豆包工作' ? paths[2] : paths[0]) ||
     p.join(homedir(), products[name][1])
   )
 }

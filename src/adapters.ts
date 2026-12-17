@@ -383,7 +383,7 @@ export function discover(
     return {
       name,
       desktop: c.desktop,
-      installed: !launcherOnly && file(c.desktop),
+      installed: file(c.desktop),
       entry,
       custom,
       launcherOnly,

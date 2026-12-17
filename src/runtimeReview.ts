@@ -1,5 +1,5 @@
 import { execFile } from 'node:child_process'
-import { mkdtemp, writeFile, rm } from 'node:fs/promises'
+import { mkdtemp, writeFile, rm, realpath } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { createRequire } from 'node:module'
@@ -24,7 +24,8 @@ export function failureLine(line: string) {
   )
 }
 async function runTests(content: string, required: boolean, signal: AbortSignal) {
-  const dir = await mkdtemp(join(tmpdir(), 'rita-verify-'))
+  // Windows TEMP can use an 8.3 user alias. Deno checks the expanded path.
+  const dir = await mkdtemp(join(await realpath(tmpdir()), 'rita-verify-'))
   try {
     const input = join(dir, 'entry.cjs')
     await writeFile(input, content, { flag: 'wx' })
