@@ -29,3 +29,10 @@ try{
 }finally{
  Get-Content "$base\inference.log" -Tail 12
 }
+Get-VerifiedFile 'https://github.com/anomalyco/opencode/releases/download/v1.19.6/opencode-desktop-win-x64.exe' "$base\ocsetup.exe" '13da6af6d1db8b067378b1183c5d2de1433915dd5124482d94e5e348ec667735'
+$p=Start-Process -FilePath "$base\ocsetup.exe" -ArgumentList '/S /D=C:\rita-test\应用\OpenCode' -WindowStyle Hidden -Wait -PassThru
+if($p.ExitCode){throw 'OpenCode install failed'}
+$p=Start-Process -FilePath "$AppRoot\..\..\Ritacode.exe" -ArgumentList '--check' -WindowStyle Hidden -Wait -PassThru -RedirectStandardOutput "$base\check.log"
+Get-Content "$base\check.log"
+$info=Get-Content "$base\check.log" | Where-Object {$_ -match '^\{'} | ConvertFrom-Json
+if($p.ExitCode -or !$info.packaged -or !($info.agents|Where-Object {$_.name -eq 'OpenCode' -and $_.desktop})){throw 'Desktop discovery failed'}

@@ -18,4 +18,19 @@ jobs:
           node-version: 24
       - run: npm ci --ignore-scripts --no-audit
       - run: npm run build
-      - run: ./packaging/live.ps1
+      - run: node node_modules/electron/install.js
+      - name: Build installer
+        run: |
+          curl.exe -fsSL --retry 3 https://github.com/electron-userland/electron-builder-binaries/releases/download/nsis-3.0.4.1/nsis-3.0.4.1.7z -o nsis.7z
+          if((Get-FileHash nsis.7z).Hash -ne '9877DF902530F96357D13A7A31AE2B9DF67F48B11FFC9A1700A7C961574EC5FA'){throw 'NSIS checksum'}
+          7z x nsis.7z -oC:\nsis
+          $env:MAKENSIS='C:\nsis\makensis.exe'
+          node packaging/windows.mjs
+      - run: ./packaging/installed.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-x64
+          compression-level: 0
+          path: |
+            release/*-x64.exe
+            release/SHA256SUMS.txt

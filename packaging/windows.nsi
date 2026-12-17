@@ -9,8 +9,7 @@ Name "Ritacode"
 OutFile "..\release\Ritacode-Setup-${VERSION}-x64.exe"
 InstallDir "$LOCALAPPDATA\Programs\Ritacode"
 RequestExecutionLevel user
-SetCompressor /SOLID lzma
-SetCompressorDictSize 32
+SetCompressor /SOLID zlib
 Icon "..\dist\icon.ico"
 UninstallIcon "..\dist\icon.ico"
 VIProductVersion "${VERSION}.0"
