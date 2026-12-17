@@ -46,6 +46,16 @@ flowchart LR
 
 ## 快速开始
 
+### 直接安装
+
+**[下载 Ritacode 0.2.0 · Windows x64 安装包](https://github.com/hechucaixuanzhi/Ritacode/releases/download/v0.2.0/Ritacode-Setup-0.2.0-x64.exe)** · [发布说明与 SHA-256](https://github.com/hechucaixuanzhi/Ritacode/releases/tag/v0.2.0)
+
+安装后从开始菜单打开 **Ritacode Demo** 可试用模拟助手，打开 **Ritacode** 则连接自己的工具。安装包自带 Electron，无需自行编译。程序未签名，Windows 可能提示未知发布者，请核对下载来源和校验值。
+
+第三方 Agent、CLI 和服务账号需自行准备。部分 CLI 还需要 Node.js。升级或卸载前请从托盘退出程序。卸载会保留本地会话和设置。
+
+### 从源码运行
+
 使用 **Windows 10/11 x64、Node.js 24、npm 和 Git**。构建脚本还会使用 Windows 的 .NET Framework 4.x 编译器、UI Automation 和 System.Speech。首次安装需联网下载依赖和 Electron。
 
 在 PowerShell 中运行：
@@ -121,6 +131,8 @@ node --test --test-concurrency=3 tests/*.test.mjs
 | [src/groupRun.ts](src/groupRun.ts) · [src/reviewLoop.ts](src/reviewLoop.ts) | 群任务协调、复审与返工 |
 | [src/workspaceScope.ts](src/workspaceScope.ts) · [src/runtimeReview.ts](src/runtimeReview.ts) | 工作目录约束和运行验收 |
 | [tests](tests) | 单元测试、集成测试与隔离界面测试 |
+
+[Windows 安装包构建说明](packaging/README.md) · [NSIS 安装脚本](packaging/windows.nsi)
 
 欢迎提交 Issue 或 Pull Request。报告问题时请注明 Windows 版本、客户端或 CLI 版本、最短复现步骤、预期与实际结果，并移除账号、密钥和私人路径。
 
